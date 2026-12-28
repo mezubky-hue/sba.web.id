@@ -15,3 +15,7 @@
 | Q-11 | Telepon atau tanggal lahir kosong menyisakan tautan/baris kosong | T13 | Diperbaiki (`templates.mjs`) |
 | Q-12 | Koleksi kosong menyisakan judul tanpa isi | T13 | Diperbaiki (`templates.mjs`) |
 | Q-13 | Catatan kegagalan tampil pada pemeriksaan T13 yang lulus | tinjauan laporan | Diperbaiki (`robust.mjs`) |
+| Q-14 | `npm test` gagal bila folder repo mengandung spasi | T16 | Diperbaiki (`fileURLToPath`) |
+| Q-15 | `npm test` gagal pada checkout Windows (CRLF) | T16 (disimulasikan di Linux) | Diperbaiki (`.gitattributes`) |
+| Q-16 | Klaim Node 18+ tidak pernah diuji | T16 | Diperbaiki: minimal Node 22 |
+| Q-17 | Server pratinjau: status 200 untuk alamat keluar folder (tanpa kebocoran file), 500 untuk URL rusak | T18 | Diperbaiki: 404 dan 400 |

@@ -2,6 +2,11 @@
 
 Terbaru di atas. Setiap checkpoint: apa yang dikerjakan, hasil verifikasi, langkah berikutnya.
 
+## 2026-12-29 — Checkpoint 9: QA fase 3
+- Tambah T16 (portabilitas), T17 (Cloudflare), T18 (server pratinjau), T19 (uji terhadap QA).
+- Putaran pertama 5 gagal (Q-14 s.d. Q-17); semua diperbaiki. 19/19 lulus.
+- Belum diuji di Windows asli, hanya simulasi autocrlf.
+
 ## 2026-12-29 — Checkpoint 8: cek ulang T13
 - T13 lulus di `main`; laporan gagal 041126 adalah putaran sebelum perbaikan. Catatan menyesatkan dirapikan (Q-13).
 
