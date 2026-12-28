@@ -98,7 +98,7 @@ function route({ experience, education, ui }) {
   <ol class="route">${stops
     .map((s) => {
       const now = s.role !== undefined && !s.end;
-      return `<li${now ? ' class="now"' : ""}><span class="year">${esc(String(s.start).slice(0, 4))}</span><span class="stop">${esc(s.station)}</span>${now ? '<span class="here">${esc(ui.route_now)}</span>' : ""}</li>`;
+      return `<li${now ? ' class="now"' : ""}><span class="year">${esc(String(s.start).slice(0, 4))}</span><span class="stop">${esc(s.station)}</span>${now ? `<span class="here">${esc(ui.route_now)}</span>` : ""}</li>`;
     })
     .join("")}</ol>
 </section>`;

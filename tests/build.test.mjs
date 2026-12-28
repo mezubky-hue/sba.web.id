@@ -18,7 +18,7 @@ test("setiap halaman punya satu h1, judul, deskripsi, dan tidak ada nilai bocor"
     assert.equal(page.match(/<h1[ >]/g)?.length, 1, `${file}: jumlah h1`);
     assert.match(page, /<title>[^<]+<\/title>/, file);
     assert.match(page, /<meta name="description" content="[^"]+">/, file);
-    assert.doesNotMatch(page, /\bundefined\b|\[object Object\]|>NaN</, file);
+    assert.doesNotMatch(page, /\bundefined\b|\[object Object\]|>NaN<|\$\{/, file);
   }
 });
 
