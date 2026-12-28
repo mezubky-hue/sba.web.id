@@ -1,7 +1,7 @@
 # QA
 
 ```bash
-npm run qa                        # 15 tugas penuh
+npm run qa                        # 19 tugas penuh
 npm run qa -- --only=T09,T10      # sebagian (laporan "parsial-…")
 npm run qa:index                  # bangun ulang INDEX.md dan CHECKPOINT.md
 npm run qa -- --prune             # hapus laporan yang ditandai USANG

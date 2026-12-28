@@ -25,6 +25,7 @@
 | `qa/run.mjs`, `qa/lib.mjs` | Runner QA dan format laporan |
 | `qa/checks/static.mjs`, `qa/checks/browser.mjs` | Isi pemeriksaan |
 | `qa/checks/robust.mjs`, `qa/checks/advanced.mjs` | Fase 2: salah edit, aksesibilitas lanjutan, performa |
+| `qa/checks/portability.mjs` | Fase 3: portabilitas, Cloudflare, server, uji QA |
 | `qa/results/` | Laporan berawalan waktu WIB |
 | `public/` | Aset disalin apa adanya (font, ikon, gambar OG) |
 | `vendor/` | marked, js-yaml |

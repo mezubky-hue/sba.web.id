@@ -12,6 +12,7 @@ import staticTasks from "./checks/static.mjs";
 import browserTasks from "./checks/browser.mjs";
 import robustTasks from "./checks/robust.mjs";
 import advancedTasks from "./checks/advanced.mjs";
+import portabilityTasks from "./checks/portability.mjs";
 
 const QA = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -35,7 +36,7 @@ const NOT_TESTED = [
 ];
 
 const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",");
-const tasks = [...staticTasks, ...browserTasks, ...robustTasks, ...advancedTasks].filter((t) => !only || only.includes(t.id)).map((t) => ({ ...t, checks: [] }));
+const tasks = [...staticTasks, ...browserTasks, ...robustTasks, ...advancedTasks, ...portabilityTasks].filter((t) => !only || only.includes(t.id)).map((t) => ({ ...t, checks: [] }));
 if (!tasks.length) throw new Error("Tidak ada tugas yang cocok dengan --only");
 
 const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).trim();
