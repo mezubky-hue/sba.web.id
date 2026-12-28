@@ -1,0 +1,65 @@
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { build } from "../scripts/build.mjs";
+import { parseDocument } from "../src/content.mjs";
+import { esc, period } from "../src/templates.mjs";
+
+let out, routes;
+before(() => ({ out, routes } = build(mkdtempSync(join(tmpdir(), "sba-")))));
+after(() => rmSync(out, { recursive: true, force: true }));
+
+const html = () => [...routes.map((r) => `${r}index.html`), "404.html"].map((f) => [f, readFileSync(join(out, f), "utf8")]);
+
+test("setiap halaman punya satu h1, judul, deskripsi, dan tidak ada nilai bocor", () => {
+  for (const [file, page] of html()) {
+    assert.equal(page.match(/<h1[ >]/g)?.length, 1, `${file}: jumlah h1`);
+    assert.match(page, /<title>[^<]+<\/title>/, file);
+    assert.match(page, /<meta name="description" content="[^"]+">/, file);
+    assert.doesNotMatch(page, /\bundefined\b|\[object Object\]|>NaN</, file);
+  }
+});
+
+test("semua tautan dan aset internal tersedia", () => {
+  for (const [file, page] of html()) {
+    for (const [, url] of page.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+      const target = join(out, url.endsWith("/") ? `${url}index.html` : url);
+      assert.ok(existsSync(target), `${file}: tautan rusak ${url}`);
+    }
+  }
+});
+
+test("CSP dipatuhi: tidak ada script atau style inline", () => {
+  for (const [file, page] of html()) {
+    assert.doesNotMatch(page, /<script(?![^>]*\b(src=|type="application\/ld\+json"))/, file);
+    assert.doesNotMatch(page, /<style|\sstyle="|\son\w+="/, file);
+  }
+});
+
+test("URL situs lama tetap ada di sitemap", () => {
+  const sitemap = readFileSync(join(out, "sitemap.xml"), "utf8");
+  for (const path of ["/", "/about/", "/skills/", "/experience/", "/certifications/", "/contact/"]) {
+    assert.ok(sitemap.includes(`<loc>https://sba.web.id${path}</loc>`), path);
+  }
+});
+
+test("setiap file konten koleksi ikut tampil", () => {
+  const all = html().map(([, p]) => p).join("");
+  const root = new URL("../content/", import.meta.url);
+  for (const [dir, field] of [["experience", "role"], ["certifications", "title"], ["education", "degree"], ["skills", "title"], ["services", "title"]]) {
+    for (const f of readdirSync(new URL(`${dir}/`, root)).filter((n) => !n.startsWith("_"))) {
+      const { data } = parseDocument(readFileSync(new URL(`${dir}/${f}`, root), "utf8"), f);
+      assert.ok(all.includes(esc(data[field])), `${dir}/${f}`);
+    }
+  }
+});
+
+test("parser frontmatter, escape, dan periode", () => {
+  assert.deepEqual(parseDocument('---\nstart: 2020-01-02\n---\nisi').data, { start: "2020-01-02" });
+  assert.throws(() => parseDocument("tanpa frontmatter", "x.md"), /x\.md/);
+  assert.equal(esc(`<a b="c">&'`), "&lt;a b=&quot;c&quot;&gt;&amp;&#39;");
+  assert.equal(period("2022-01", ""), "Januari 2022 – sekarang");
+  assert.equal(period("2013", "2018"), "2013 – 2018");
+});
