@@ -19,6 +19,7 @@
 | `scripts/serve.mjs` | Server pratinjau lokal |
 | `scripts/make-images.mjs` | Buat ulang gambar OG dan ikon (perlu Playwright) |
 | `tests/build.test.mjs` | Tes otomatis |
+| `qa/PLAN.md` | Rencana QA: risiko, keterlacakan, kriteria |
 | `qa/README.md` | Cara menjalankan dan aturan QA |
 | `qa/INDEX.md` | Daftar laporan, mana berlaku dan mana usang |
 | `qa/CHECKPOINT.md` | Titik terakhir QA dan temuan terbuka |
