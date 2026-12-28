@@ -1,0 +1,23 @@
+{
+  "files": [
+    {
+      "file": "vendor/marked.esm.js",
+      "name": "marked",
+      "version": "18.1.0",
+      "minSafe": "18.0.2",
+      "sha256": "054d73b676031dc8e60e247ef228044fbeebe10af14bac1a6e53852f80f826e5"
+    },
+    {
+      "file": "vendor/js-yaml.cjs",
+      "name": "js-yaml",
+      "version": "3.15.3",
+      "minSafe": "3.15.3",
+      "sha256": "623469ed16b5e32836c4cbf90fc0bb6bbaa1c4074a0dd25cbb04193dbf17f687"
+    }
+  ],
+  "actions": {
+    "actions/checkout": 7,
+    "actions/setup-node": 7
+  },
+  "checked": "2026-12-29"
+}

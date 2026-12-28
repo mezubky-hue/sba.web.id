@@ -74,9 +74,9 @@ test("label fakta tampil utuh", () => {
 test("docs/INDEX.md mencakup semua file kode dan dokumen", () => {
   const repo = new URL("../", import.meta.url);
   const index = readFileSync(new URL("docs/INDEX.md", repo), "utf8");
-  for (const dir of ["src", "scripts", "tests", "docs", "deploy", "qa", "qa/checks"]) {
+  for (const dir of ["src", "scripts", "tests", "docs", "deploy", "qa", "qa/checks", "qa/baseline"]) {
     for (const f of readdirSync(new URL(`${dir}/`, repo))) {
-      if (["docs/INDEX.md", "qa/results", "qa/checks"].includes(`${dir}/${f}`)) continue;
+      if (["docs/INDEX.md", "qa/results", "qa/checks", "qa/baseline"].includes(`${dir}/${f}`)) continue;
       assert.ok(index.includes(`\`${dir}/${f}\``), `${dir}/${f} belum ada di indeks`);
     }
   }

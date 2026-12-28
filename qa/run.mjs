@@ -13,6 +13,7 @@ import browserTasks from "./checks/browser.mjs";
 import robustTasks from "./checks/robust.mjs";
 import advancedTasks from "./checks/advanced.mjs";
 import portabilityTasks from "./checks/portability.mjs";
+import assuranceTasks from "./checks/assurance.mjs";
 
 const QA = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -36,7 +37,8 @@ const NOT_TESTED = [
 ];
 
 const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",");
-const tasks = [...staticTasks, ...browserTasks, ...robustTasks, ...advancedTasks, ...portabilityTasks].filter((t) => !only || only.includes(t.id)).map((t) => ({ ...t, checks: [] }));
+const allTasks = [...staticTasks, ...browserTasks, ...robustTasks, ...advancedTasks, ...portabilityTasks, ...assuranceTasks];
+const tasks = allTasks.filter((t) => !only || only.includes(t.id)).map((t) => ({ ...t, checks: [] }));
 if (!tasks.length) throw new Error("Tidak ada tugas yang cocok dengan --only");
 
 const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).trim();
@@ -50,7 +52,7 @@ const save = () => { writeFileSync(file, renderReport(meta, tasks, NOT_TESTED));
 save();
 
 const temp = mkdtempSync(join(tmpdir(), "qa-dist-"));
-const ctx = { root: ROOT, dist: temp, stress: join(temp, "..", `${basename(temp)}-stress`) };
+const ctx = { taskIds: allTasks.map((t) => t.id), root: ROOT, dist: temp, stress: join(temp, "..", `${basename(temp)}-stress`) };
 build(temp);
 const server = createSiteServer(temp);
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
