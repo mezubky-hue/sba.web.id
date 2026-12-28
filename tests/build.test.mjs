@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { build } from "../scripts/build.mjs";
 import { classify, listReports, renderCheckpoint, renderIndex } from "../qa/lib.mjs";
 import { parseDocument } from "../src/content.mjs";
@@ -82,7 +83,7 @@ test("docs/INDEX.md mencakup semua file kode dan dokumen", () => {
 });
 
 test("indeks dan checkpoint QA sesuai isi qa/results", () => {
-  const qa = new URL("../qa", import.meta.url).pathname;
+  const qa = fileURLToPath(new URL("../qa", import.meta.url));
   const reports = listReports(qa);
   assert.equal(readFileSync(join(qa, "INDEX.md"), "utf8"), renderIndex(reports), "jalankan: npm run qa:index");
   assert.equal(readFileSync(join(qa, "CHECKPOINT.md"), "utf8"), renderCheckpoint(qa, reports), "jalankan: npm run qa:index");

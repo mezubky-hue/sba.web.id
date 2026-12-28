@@ -3,7 +3,7 @@
 Portofolio Salam Budiarto. Situs statis, seluruh data dari Markdown, di-deploy ke Cloudflare.
 
 ## Mulai cepat
-Perlu Node.js 18+ (disarankan 22). Tidak perlu `npm install`.
+Perlu Node.js 22 atau lebih baru. Tidak perlu `npm install`.
 
 ```bash
 npm run dev     # pratinjau di http://localhost:4321

@@ -144,13 +144,13 @@ function security(ctx, t) {
   for (const h of ["Content-Security-Policy", "X-Content-Type-Options", "Referrer-Policy", "Strict-Transport-Security", "frame-ancestors 'none'"]) t.check(`header ${h}`, headers.includes(h));
   t.check("CSP tanpa unsafe-inline/eval", !/unsafe-(inline|eval)/.test(headers));
   const secret = /(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|-----BEGIN [A-Z ]*PRIVATE KEY|sk_live_[A-Za-z0-9]+)/;
-  const hits = walk(ctx.root).filter((f) => !f.includes("/vendor/") && !/\.(png|woff)$/.test(f) && secret.test(readFileSync(f, "utf8")));
+  const hits = walk(ctx.root).filter((f) => !relative(ctx.root, f).startsWith("vendor") && !/\.(png|woff)$/.test(f) && secret.test(readFileSync(f, "utf8")));
   t.check("tidak ada pola rahasia di repo", hits.length === 0, hits.map((f) => relative(ctx.root, f)).join(", "));
 }
 
 function docs(ctx, t) {
   const broken = [];
-  for (const f of walk(ctx.root).filter((x) => x.endsWith(".md") && !x.includes("/content/") && !x.includes("/vendor/"))) {
+  for (const f of walk(ctx.root).filter((x) => x.endsWith(".md") && !/^(content|vendor)/.test(relative(ctx.root, x)))) {
     for (const [, url] of readFileSync(f, "utf8").matchAll(/\]\(([^)#\s]+)/g)) {
       if (!/^(https?:|\/|mailto:)/.test(url) && !existsSync(join(dirname(f), url))) broken.push(`${relative(ctx.root, f)} → ${url}`);
     }

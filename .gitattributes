@@ -1,0 +1,4 @@
+# Akhiri baris selalu LF, termasuk di Windows, agar tes dan hash aset konsisten.
+* text=auto eol=lf
+*.png binary
+*.woff binary

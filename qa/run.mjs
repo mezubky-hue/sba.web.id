@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build, ROOT } from "../scripts/build.mjs";
 import { createSiteServer } from "../scripts/serve.mjs";
@@ -50,7 +50,7 @@ const save = () => { writeFileSync(file, renderReport(meta, tasks, NOT_TESTED));
 save();
 
 const temp = mkdtempSync(join(tmpdir(), "qa-dist-"));
-const ctx = { root: ROOT, dist: temp, stress: join(temp, "..", `${temp.split("/").pop()}-stress`) };
+const ctx = { root: ROOT, dist: temp, stress: join(temp, "..", `${basename(temp)}-stress`) };
 build(temp);
 const server = createSiteServer(temp);
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));

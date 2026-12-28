@@ -11,12 +11,19 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": 
 export function createSiteServer(dist, { rebuild } = {}) {
   return createServer((req, res) => {
     try {
-      const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+      let path;
+      try {
+        path = decodeURIComponent(new URL(req.url, "http://x").pathname);
+      } catch {
+        res.writeHead(400, { "content-type": "text/plain; charset=utf-8" });
+        return res.end("Alamat tidak valid");
+      }
       if (path.endsWith("/")) rebuild?.();
       let file = normalize(join(dist, path));
-      if (file !== dist && !file.startsWith(dist + sep)) file = join(dist, "404.html");
+      const outside = file !== dist && !file.startsWith(dist + sep);
+      if (outside) file = join(dist, "404.html");
       if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
-      const found = existsSync(file);
+      const found = !outside && existsSync(file);
       if (!found) file = join(dist, "404.html");
       // Header yang sama dengan produksi agar CSP ikut teruji.
       const block = readFileSync(join(dist, "_headers"), "utf8").split("\n\n")[0].split("\n").slice(1);
