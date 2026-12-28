@@ -2,6 +2,11 @@
 
 Terbaru di atas. Setiap checkpoint: apa yang dikerjakan, hasil verifikasi, langkah berikutnya.
 
+## 2026-12-29 — Checkpoint 6: nomor telepon
+- Pemilik memastikan nomor 62898 1389 448 dan memberi wewenang penuh untuk keputusan lanjutan.
+- Tautan telepon diperbaiki, tombol WhatsApp diaktifkan, perbedaan nomor kini menggagalkan QA.
+- Laporan QA usang dihapus (masih ada di riwayat git).
+
 ## 2026-12-29 — Checkpoint 5: QA
 - Folder `qa/`: runner 12 tugas, laporan bertimestamp, indeks, checkpoint, daftar temuan.
 - Putaran 1: 3 gagal, 1 peringatan. Putaran 2: tinggal peringatan telepon. Lihat `qa/FINDINGS.md`.

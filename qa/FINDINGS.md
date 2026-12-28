@@ -8,4 +8,4 @@
 | Q-04 | Deskripsi halaman Kontak terlalu pendek (48 karakter) | T05 | Diperbaiki |
 | Q-05 | Judul tujuan tautan jangkar tertutup header lengket | T10 | Diperbaiki (`scroll-padding-top`) |
 | Q-06 | Warna bilah browser tidak mengikuti tema pilihan | T11 | Diperbaiki (`app.js`) |
-| Q-07 | Teks telepon berbeda satu digit dari tautannya (data situs lama) | T08 | **Terbuka**, menunggu pemilik |
+| Q-07 | Teks telepon berbeda satu digit dari tautannya (data situs lama) | T08 | Diperbaiki: pemilik memastikan 62898 1389 448; dicek T08 dan T11 |

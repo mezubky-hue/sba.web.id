@@ -7,12 +7,11 @@ lang: id
 description: IT Specialist dan Programmer di Surabaya dengan fokus pengembangan perangkat lunak, solusi berbasis teknologi, dan arsitektur microservices.
 keywords: [IT Specialist, Programmer, Web Developer, Full Stack Developer, GoLang, PHP, JavaScript, Python, Surabaya]
 email: salambudiarto@gmail.com
-# PERIKSA: di situs lama teks telepon dan tautan teleponnya BERBEDA satu digit.
-# Samakan keduanya setelah Anda pastikan nomor yang benar.
+# Jika nomor berubah, ubah ketiganya: phone_display, phone_link, whatsapp.
 phone_display: (+62) 898-1389-448
-phone_link: "+6289813894448"
+phone_link: "+628981389448"
 # Isi nomor format internasional tanpa "+" (mis. 62812xxxx) untuk memunculkan tombol WhatsApp.
-whatsapp: ""
+whatsapp: "628981389448"
 location: Surabaya, Jawa Timur
 birth: Cilacap, 10 April 1995
 # Opsional: URL layanan formulir (mis. https://formspree.io/f/xxxx). Kosong = buka aplikasi email.

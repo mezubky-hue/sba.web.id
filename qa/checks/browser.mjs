@@ -134,6 +134,9 @@ async function behaviour(ctx, t) {
   await page.click("[data-copy]");
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   t.check("salin email", copied.includes("@"), copied);
+  const wa = await page.getAttribute('a[href^="https://wa.me/"]', "href");
+  const tel = await page.getAttribute('main a[href^="tel:"]', "href");
+  t.check("tombol WhatsApp memakai nomor telepon yang sama", wa?.replace(/\D/g, "") === tel?.replace(/\D/g, ""), `${wa} / ${tel}`);
   await page.click("form [type=submit]");
   t.check("formulir kosong ditahan validasi", (await page.textContent(".status")) === "");
   await context.close();

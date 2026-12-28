@@ -158,7 +158,9 @@ function docs(ctx, t) {
   t.check("tautan antar dokumen valid", broken.length === 0, broken.join("; "));
   const tel = /phone_display: (.*)\n/.exec(readFileSync(join(ctx.root, "content/site.md"), "utf8"))[1].replace(/\D/g, "");
   const link = /phone_link: "?([+\d]*)/.exec(readFileSync(join(ctx.root, "content/site.md"), "utf8"))[1].replace(/\D/g, "");
-  t.warn("teks telepon sama dengan tautannya", tel === link, `teks ${tel}, tautan ${link}`);
+  t.check("teks telepon sama dengan tautannya", tel === link, `teks ${tel}, tautan ${link}`);
+  const wa = /^whatsapp: "?(\d*)/m.exec(readFileSync(join(ctx.root, "content/site.md"), "utf8"))?.[1];
+  t.warn("nomor WhatsApp sama dengan telepon", !wa || wa === link, `WhatsApp ${wa}, telepon ${link}`);
 }
 
 export default [
