@@ -1,13 +1,13 @@
 # QA
 
 ```bash
-npm run qa                        # 12 tugas penuh
+npm run qa                        # 15 tugas penuh
 npm run qa -- --only=T09,T10      # sebagian (laporan "parsial-…")
 npm run qa:index                  # bangun ulang INDEX.md dan CHECKPOINT.md
 npm run qa -- --prune             # hapus laporan yang ditandai USANG
 ```
 
-Tugas browser (T09–T12) perlu Playwright + Chromium. Bila tidak terpasang global, set `PLAYWRIGHT_PATH`. Tanpa Playwright, tugas itu tercatat DILEWATI (bukan lulus).
+Tugas browser (T09–T12, T14, T15) perlu Playwright + Chromium. Bila tidak terpasang global, set `PLAYWRIGHT_PATH`. Tanpa Playwright, tugas itu tercatat DILEWATI (bukan lulus).
 
 ## Aturan
 - Nama laporan: `results/YYYY-MM-DD_HHMMSS_qa-<cakupan>.md`, waktu WIB.
