@@ -67,3 +67,14 @@ test("parser frontmatter, escape, dan periode", () => {
 test("label fakta tampil utuh", () => {
   assert.ok(readFileSync(join(out, "index.html"), "utf8").includes("<dt>IPK dari 4,00</dt>"));
 });
+
+test("docs/INDEX.md mencakup semua file kode dan dokumen", () => {
+  const repo = new URL("../", import.meta.url);
+  const index = readFileSync(new URL("docs/INDEX.md", repo), "utf8");
+  for (const dir of ["src", "scripts", "tests", "docs", "deploy"]) {
+    for (const f of readdirSync(new URL(`${dir}/`, repo))) {
+      if (f === "INDEX.md") continue;
+      assert.ok(index.includes(`\`${dir}/${f}\``), `${dir}/${f} belum ada di indeks`);
+    }
+  }
+});

@@ -1,0 +1,32 @@
+# Indeks repo
+
+| Path | Isi |
+|---|---|
+| `AGENTS.md`, `CLAUDE.md` | Brief dan aturan untuk agent |
+| `README.md` | Ringkasan dan mulai cepat |
+| `content/site.md` | Data global: identitas, kontak, menu |
+| `content/pages/` | Teks tiap halaman |
+| `content/experience/`, `content/education/` | Riwayat kerja dan pendidikan |
+| `content/certifications/`, `content/services/`, `content/skills/` | Sertifikasi, layanan, kemampuan |
+| `src/content.mjs` | Membaca dan memvalidasi Markdown |
+| `src/templates.mjs` | HTML semua halaman |
+| `src/styles.css` | Desain, tema, cetak |
+| `src/app.js` | Menu, tema, salin email, cetak, formulir |
+| `src/theme.js` | Terapkan tema sebelum render |
+| `scripts/build.mjs` | Build ke `dist/`, sitemap, `_headers`, `_redirects` |
+| `scripts/serve.mjs` | Server pratinjau lokal |
+| `scripts/make-images.mjs` | Buat ulang gambar OG dan ikon (perlu Playwright) |
+| `tests/build.test.mjs` | Tes otomatis |
+| `public/` | Aset disalin apa adanya (font, ikon, gambar OG) |
+| `vendor/` | marked, js-yaml |
+| `wrangler.toml` | Konfigurasi Cloudflare Pages |
+| `deploy/wrangler.workers.toml` | Alternatif Cloudflare Workers |
+| `.github/workflows/ci.yml` | Tes dan build di tiap push |
+| `docs/STATUS.md` | Keadaan sekarang dan pekerjaan tertunda |
+| `docs/LOG.md` | Riwayat pekerjaan |
+| `docs/ARCHITECTURE.md` | Alur build |
+| `docs/CONTENT-GUIDE.md` | Cara mengubah isi |
+| `docs/DEPLOY.md` | Deploy ke Cloudflare |
+| `docs/DESIGN.md` | Token dan keputusan visual |
+| `docs/DECISIONS.md` | Keputusan teknis dan alasannya |
+| `docs/MIGRATION.md` | Inventaris situs lama dan celah data |
