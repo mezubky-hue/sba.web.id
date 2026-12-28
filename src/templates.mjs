@@ -9,6 +9,13 @@ export function formatDate(value, ui) {
 export const period = (start, end, ui) => `${formatDate(start, ui)} – ${end ? formatDate(end, ui) : ui.present}`;
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
 
+// Telepon boleh kosong: tanpa tautan bila phone_link kosong, hilang bila teksnya kosong.
+const phone = (site) => {
+  if (!site.phone_display) return "";
+  return site.phone_link ? `<a href="tel:${esc(site.phone_link)}">${esc(site.phone_display)}</a>` : esc(site.phone_display);
+};
+const when = (value, html) => (value && (!Array.isArray(value) || value.length) ? html : "");
+
 const list = (items, cls) => `<ul class="${cls}">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
 
 export function layout({ site, ui, page, path, main, assets, year, noindex = false }) {
@@ -76,7 +83,7 @@ ${main}
     <div><p class="foot-name">${esc(site.name)}</p><p>${esc(site.role)}<br>${esc(site.location)}</p></div>
     <ul>
       <li><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>
-      <li><a href="tel:${esc(site.phone_link)}">${esc(site.phone_display)}</a></li>
+      ${when(phone(site), `<li>${phone(site)}</li>`)}
       ${(site.links ?? []).map((l) => `<li><a href="${esc(l.url)}" rel="me noopener">${esc(l.label)}</a></li>`).join("")}
     </ul>
     <p class="copyright">© ${year} ${esc(site.name)}</p>
@@ -93,6 +100,7 @@ const pageHead = (page, extra = "") =>
 // Elemen khas: riwayat pendidikan dan kerja sebagai jalur dengan stasiun.
 function route({ experience, education, ui }) {
   const stops = [...education, ...experience].sort((a, b) => String(a.start).localeCompare(String(b.start)));
+  if (!stops.length) return "";
   return `<section class="wrap route-block" aria-labelledby="rute">
   <h2 id="rute">${esc(ui.route_heading)}</h2>
   <ol class="route">${stops
@@ -119,19 +127,19 @@ export function home(c) {
   <p class="actions"><a class="btn" href="/contact/">${esc(ui.contact_me)}</a><a class="btn btn-line" href="/about/">${esc(ui.about_me)}</a></p>
 </section>
 ${route(c)}
-<section class="wrap" aria-labelledby="layanan">
+${when(c.services, `<section class="wrap" aria-labelledby="layanan">
   <h2 id="layanan">${esc(ui.services_heading)}</h2>
   <div class="columns">${c.services.map((s) => `<div><h3>${esc(s.title)}</h3>${s.html}</div>`).join("")}</div>
-</section>
+</section>`)}
 <section class="wrap split">
   <div class="prose">${page.html}</div>
   <dl class="facts">${(page.facts ?? []).map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join("")}</dl>
 </section>
-<section class="wrap" aria-labelledby="terbaru">
+${when(c.experience, `<section class="wrap" aria-labelledby="terbaru">
   <h2 id="terbaru">${esc(ui.recent_heading)}</h2>
   ${c.experience.slice(0, 2).map((j) => jobSummary(j, ui)).join("")}
   <p><a href="/experience/">${esc(ui.all_experience)}</a></p>
-</section>`;
+</section>`)}`;
 }
 
 export function about(c) {
@@ -142,13 +150,13 @@ export function about(c) {
     [esc(ui.birth), esc(site.birth)],
     [esc(ui.location), esc(site.location)],
     [esc(ui.email), `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>`],
-    [esc(ui.phone), `<a href="tel:${esc(site.phone_link)}">${esc(site.phone_display)}</a>`],
+    [esc(ui.phone), phone(site)],
   ].filter(([, v]) => v);
   return `${pageHead(c.pages.about)}
 <section class="wrap" aria-labelledby="data"><h2 id="data">${esc(ui.personal_heading)}</h2>
 <dl class="info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl></section>
-<section class="wrap" aria-labelledby="pendidikan"><h2 id="pendidikan">${esc(ui.education_heading)}</h2>
-${educationRows(c)}
+<section class="wrap">
+${when(c.education, `<h2>${esc(ui.education_heading)}</h2>${educationRows(c)}`)}
 <p class="actions"><a class="btn" href="/skills/">${esc(ui.see_skills)}</a><a class="btn btn-line" href="/cv/">${esc(ui.open_cv)}</a></p></section>`;
 }
 
@@ -208,7 +216,7 @@ export function contact(c) {
   <section aria-labelledby="langsung"><h2 id="langsung">${esc(ui.direct_heading)}</h2>
     <dl class="info stacked">
       <div><dt>${esc(ui.email)}</dt><dd><a href="mailto:${esc(site.email)}">${esc(site.email)}</a> <button class="btn-quiet" type="button" data-copy="${esc(site.email)}" data-done="${esc(ui.copied)}" data-failed="${esc(ui.copy_failed)}" hidden>${esc(ui.copy)}</button></dd></div>
-      <div><dt>${esc(ui.phone)}</dt><dd><a href="tel:${esc(site.phone_link)}">${esc(site.phone_display)}</a></dd></div>
+      ${when(phone(site), `<div><dt>${esc(ui.phone)}</dt><dd>${phone(site)}</dd></div>`)}
       <div><dt>${esc(ui.location)}</dt><dd>${esc(site.location)}</dd></div>
     </dl>
     ${site.whatsapp ? `<p><a class="btn" href="https://wa.me/${esc(site.whatsapp)}" rel="noopener">${esc(ui.whatsapp)}</a></p>` : ""}
@@ -233,13 +241,13 @@ export function cv(c) {
   return `<div class="wrap cv">
   <header class="page-head"><h1>${esc(site.name)}</h1>
   <p class="role">${esc(site.role)}</p>
-  <p>${esc(site.location)}<br><a href="mailto:${esc(site.email)}">${esc(site.email)}</a><br><a href="tel:${esc(site.phone_link)}">${esc(site.phone_display)}</a></p>
+  <p>${esc(site.location)}<br><a href="mailto:${esc(site.email)}">${esc(site.email)}</a>${when(phone(site), `<br>${phone(site)}`)}</p>
   <div class="lead">${c.pages.cv.html}</div>
   <p class="actions"><button class="btn" type="button" data-print hidden>${esc(ui.print_cv)}</button></p></header>
-  <section><h2>${esc(ui.cv_experience)}</h2>${c.experience.map((j) => `<article class="row"><p class="when">${esc(period(j.start, j.end, ui))}</p><div><h3>${esc(j.role)}</h3><p class="org">${esc(j.organization)}</p><p>${esc(j.summary)}</p></div></article>`).join("")}</section>
-  <section><h2>${esc(ui.education_heading)}</h2>${educationRows(c)}</section>
-  <section><h2>${esc(ui.skills_teknis)}</h2>${c.skills.filter((s) => s.group === "teknis").map((s) => `<div class="row"><h3>${esc(s.title)}</h3><div class="chips">${s.html}</div></div>`).join("")}</section>
-  <section><h2>${esc(ui.cv_certifications)}</h2><ul class="plain">${c.certifications.map((x) => `<li><strong>${esc(x.title)}</strong>, ${esc(x.issuer)}${x.number ? `, ${esc(ui.cert_number_short)} ${esc(x.number)}` : ""}</li>`).join("")}</ul></section>
+  ${when(c.experience, `<section><h2>${esc(ui.cv_experience)}</h2>${c.experience.map((j) => `<article class="row"><p class="when">${esc(period(j.start, j.end, ui))}</p><div><h3>${esc(j.role)}</h3><p class="org">${esc(j.organization)}</p><p>${esc(j.summary)}</p></div></article>`).join("")}</section>`)}
+  ${when(c.education, `<section><h2>${esc(ui.education_heading)}</h2>${educationRows(c)}</section>`)}
+  ${when(c.skills.some((s) => s.group === "teknis"), `<section><h2>${esc(ui.skills_teknis)}</h2>${c.skills.filter((s) => s.group === "teknis").map((s) => `<div class="row"><h3>${esc(s.title)}</h3><div class="chips">${s.html}</div></div>`).join("")}</section>`)}
+  ${when(c.certifications, `<section><h2>${esc(ui.cv_certifications)}</h2><ul class="plain">${c.certifications.map((x) => `<li><strong>${esc(x.title)}</strong>, ${esc(x.issuer)}${x.number ? `, ${esc(ui.cert_number_short)} ${esc(x.number)}` : ""}</li>`).join("")}</ul></section>`)}
 </div>`;
 }
 

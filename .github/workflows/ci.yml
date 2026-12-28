@@ -15,3 +15,5 @@ jobs:
           node-version-file: .nvmrc
       - run: npm test
       - run: npm run build
+      # Tugas browser otomatis DILEWATI di CI (tanpa Playwright); sisanya tetap dijalankan.
+      - run: npm run qa

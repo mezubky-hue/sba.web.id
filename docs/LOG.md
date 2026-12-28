@@ -2,6 +2,11 @@
 
 Terbaru di atas. Setiap checkpoint: apa yang dikerjakan, hasil verifikasi, langkah berikutnya.
 
+## 2026-12-29 — Checkpoint 7: QA fase 2
+- Tambah T13 (salah edit), T14 (aksesibilitas lanjutan), T15 (performa).
+- Putaran pertama: 12 pemeriksaan T13 gagal (Q-08 s.d. Q-12); semua diperbaiki. T14 dan T15 lulus.
+- CI kini juga menjalankan `npm run qa` (tanpa tugas browser).
+
 ## 2026-12-29 — Checkpoint 6: nomor telepon
 - Pemilik memastikan nomor 62898 1389 448 dan memberi wewenang penuh untuk keputusan lanjutan.
 - Tautan telepon diperbaiki, tombol WhatsApp diaktifkan, perbedaan nomor kini menggagalkan QA.

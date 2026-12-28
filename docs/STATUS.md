@@ -1,6 +1,6 @@
 # Status (2026-12-29)
 
-**Selesai:** konten Markdown (termasuk teks antarmuka), QA otomatis, generator, desain terang/gelap/cetak, tes, CI, dokumentasi.
+**Selesai:** konten Markdown (termasuk teks antarmuka), QA otomatis dua fase (15 tugas), validasi input, generator, desain terang/gelap/cetak, tes, CI, dokumentasi.
 
 **QA:** lihat [qa/CHECKPOINT.md](../qa/CHECKPOINT.md).
 

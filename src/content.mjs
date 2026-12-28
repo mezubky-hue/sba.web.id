@@ -32,6 +32,50 @@ const REQUIRED = {
 };
 export const SKILL_GROUPS = ["teknis", "proyek", "nonteknis"];
 
+const DATE = /^\d{4}(-(0[1-9]|1[0-2]))?$/;
+const isUrl = (v, protocols = ["https:", "http:"]) => {
+  try {
+    return protocols.includes(new URL(v).protocol);
+  } catch {
+    return false;
+  }
+};
+const isList = (v) => Array.isArray(v) && v.every((x) => typeof x === "string");
+
+// [field, aturan, pesan]. Field kosong dilewati; kewajiban diatur di REQUIRED.
+const RULES = {
+  site: [
+    ["url", (v) => isUrl(v), "harus URL lengkap, contoh https://domain.id"],
+    ["email", (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), "bukan alamat email yang valid"],
+    ["phone_link", (v) => /^\+?\d{8,15}$/.test(v), "hanya angka dengan awalan + (8–15 digit)"],
+    ["whatsapp", (v) => /^[1-9]\d{8,14}$/.test(v), "format internasional tanpa + atau spasi, contoh 628123456789"],
+    ["form_endpoint", (v) => isUrl(v, ["https:"]), "harus URL https"],
+    ["keywords", isList, "harus daftar: [a, b]"],
+    ["nav", (v) => Array.isArray(v) && v.every((x) => x?.label && /^(\/|https:\/\/)/.test(x?.href ?? "")), "tiap item perlu label dan href (diawali / atau https://)"],
+    ["links", (v) => Array.isArray(v) && v.every((x) => x?.label && isUrl(x?.url)), "tiap item perlu label dan url http(s)"],
+  ],
+  experience: [["skills", isList, "harus daftar: [a, b]"]],
+  certifications: [["url", (v) => isUrl(v), "harus URL http(s)"]],
+  pages: [["facts", (v) => Array.isArray(v) && v.every((x) => x?.label && x?.value), "tiap item perlu value dan label"]],
+};
+
+function validate(data, type, label) {
+  const fail = (key, message) => {
+    throw new Error(`${label}: field "${key}" ${message}`);
+  };
+  for (const [key, ok, message] of RULES[type] ?? []) {
+    if (data[key] !== undefined && data[key] !== null && data[key] !== "" && !ok(data[key])) fail(key, message);
+  }
+  if (REQUIRED[type].includes("order") && typeof data.order !== "number") fail("order", "harus angka tanpa tanda kutip");
+  if (type === "experience" || type === "education") {
+    for (const key of ["start", "end"]) {
+      if (data[key] && !DATE.test(String(data[key]))) fail(key, 'harus "TTTT" atau "TTTT-BB", contoh "2024-06"');
+    }
+    const end = String(data.end ?? "");
+    if (end && end < String(data.start).slice(0, end.length)) fail("end", "lebih awal daripada start");
+  }
+}
+
 function load(root, file, type) {
   const label = relative(root, file);
   const { data, body } = parseDocument(readFileSync(file, "utf8"), label);
@@ -40,6 +84,7 @@ function load(root, file, type) {
       throw new Error(`${label}: field wajib "${key}" kosong`);
     }
   }
+  validate(data, type, label);
   return { ...data, body, html: renderMarkdown(body), source: label };
 }
 
