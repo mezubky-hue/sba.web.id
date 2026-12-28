@@ -14,3 +14,4 @@
 | Q-10 | Pesan error membingungkan untuk `skills`, `url`, `form_endpoint` | T13 | Diperbaiki: pesan menyebut file dan field |
 | Q-11 | Telepon atau tanggal lahir kosong menyisakan tautan/baris kosong | T13 | Diperbaiki (`templates.mjs`) |
 | Q-12 | Koleksi kosong menyisakan judul tanpa isi | T13 | Diperbaiki (`templates.mjs`) |
+| Q-13 | Catatan kegagalan tampil pada pemeriksaan T13 yang lulus | tinjauan laporan | Diperbaiki (`robust.mjs`) |

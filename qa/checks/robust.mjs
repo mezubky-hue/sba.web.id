@@ -48,7 +48,8 @@ function input(ctx, t) {
   fresh();
   for (const key of ["phone_display", "phone_link", "whatsapp", "birth"]) set("content/site.md", key, '""');
   let r = attempt();
-  t.check("telepon dan tanggal lahir boleh dikosongkan", r.ok && ["index.html", "about/index.html", "contact/index.html", "cv/index.html"].every((f) => !/href="tel:"|<dd>(<a[^>]*>)?(<\/a>)?<\/dd>/.test(r.read(f))), r.ok ? "tersisa tautan atau baris kosong" : r.message);
+  const clean = r.ok && ["index.html", "about/index.html", "contact/index.html", "cv/index.html"].every((f) => !/href="tel:"|<dd>(<a[^>]*>)?(<\/a>)?<\/dd>/.test(r.read(f)));
+  t.check("telepon dan tanggal lahir boleh dikosongkan", clean, clean ? "" : r.ok ? "tersisa tautan atau baris kosong" : r.message);
 
   fresh();
   for (const d of ["experience", "education", "certifications", "services", "skills"]) for (const f of readdirSync(join(tmp, "content", d))) rmSync(join(tmp, "content", d, f));
