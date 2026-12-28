@@ -2,6 +2,10 @@
 
 Terbaru di atas. Setiap checkpoint: apa yang dikerjakan, hasil verifikasi, langkah berikutnya.
 
+## 2026-12-29 — Checkpoint 5: QA
+- Folder `qa/`: runner 12 tugas, laporan bertimestamp, indeks, checkpoint, daftar temuan.
+- Putaran 1: 3 gagal, 1 peringatan. Putaran 2: tinggal peringatan telepon. Lihat `qa/FINDINGS.md`.
+
 ## 2026-12-29 — Checkpoint 4: teks antarmuka ke Markdown
 - Semua label pindah ke `content/ui.md`; kunci yang hilang menggagalkan build.
 - Bug ditemukan dan diperbaiki: beranda menampilkan teks `${esc(ui.route_now)}` (commit 6a3f6c1); tes kini menolak `${` di HTML.

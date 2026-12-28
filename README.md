@@ -9,6 +9,7 @@ Perlu Node.js 18+ (disarankan 22). Tidak perlu `npm install`.
 npm run dev     # pratinjau di http://localhost:4321
 npm test        # tes otomatis
 npm run build   # hasil di dist/
+npm run qa      # QA lengkap, laporan di qa/results/
 ```
 
 ## Mengubah isi

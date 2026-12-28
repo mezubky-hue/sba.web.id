@@ -2,6 +2,14 @@
 const root = document.documentElement;
 const $ = (s) => document.querySelector(s);
 
+// Samakan warna bilah browser dengan tema yang dipilih pengguna.
+const syncBar = () => {
+  if (!root.dataset.theme) return;
+  const paper = getComputedStyle(root).getPropertyValue("--paper").trim();
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => (meta.content = paper));
+};
+syncBar();
+
 const themeButton = $("[data-theme-toggle]");
 if (themeButton) {
   const dark = () => (root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
@@ -12,6 +20,7 @@ if (themeButton) {
     root.dataset.theme = dark() ? "light" : "dark";
     try { localStorage.setItem("theme", root.dataset.theme); } catch {}
     label();
+    syncBar();
   });
 }
 

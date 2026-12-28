@@ -84,4 +84,25 @@ ${classify(reports)
 `;
 }
 
-export const writeIndex = (qaDir) => writeFileSync(join(qaDir, "INDEX.md"), renderIndex(listReports(qaDir)));
+// Ringkasan titik terakhir, diambil dari laporan penuh terbaru.
+export function renderCheckpoint(qaDir, reports) {
+  const head = "# Checkpoint QA\n\nDibuat otomatis. Jangan diedit manual.\n\n";
+  const latest = reports.find((r) => r.cakupan === "penuh");
+  if (!latest) return `${head}Belum ada QA penuh. Jalankan \`npm run qa\`.\n`;
+  const text = readFileSync(join(qaDir, "results", latest.file), "utf8");
+  const tasks = /## Checkpoint\n([\s\S]*?)\n\n## /.exec(text)?.[1] ?? "";
+  const open = text.split("\n").filter((line) => /^\| (GAGAL|PERINGATAN) \|/.test(line));
+  const next =
+    latest.hasil === "BERJALAN"
+      ? "Putaran terakhir terputus. Jalankan ulang `npm run qa`."
+      : open.length
+        ? "Tindak lanjuti temuan di bawah, lalu jalankan `npm run qa`. Riwayatnya di [FINDINGS.md](FINDINGS.md)."
+        : "Tidak ada temuan terbuka.";
+  return `${head}Laporan: [${latest.file}](results/${latest.file})\nWaktu: ${latest.waktu}. Commit: ${latest.commit}. Hasil: **${latest.hasil}** (${latest.checkpoint} tugas).\n\n## Tugas\n${tasks}\n\n## Temuan terbuka\n${open.length ? `| Hasil | Pemeriksaan | Catatan |\n|---|---|---|\n${open.join("\n")}` : "Tidak ada."}\n\n## Langkah berikutnya\n${next}\n`;
+}
+
+export function writeIndex(qaDir) {
+  const reports = listReports(qaDir);
+  writeFileSync(join(qaDir, "INDEX.md"), renderIndex(reports));
+  writeFileSync(join(qaDir, "CHECKPOINT.md"), renderCheckpoint(qaDir, reports));
+}

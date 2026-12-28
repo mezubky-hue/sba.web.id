@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { build } from "../scripts/build.mjs";
+import { classify, listReports, renderCheckpoint, renderIndex } from "../qa/lib.mjs";
 import { parseDocument } from "../src/content.mjs";
 import { esc, period } from "../src/templates.mjs";
 
@@ -72,10 +73,23 @@ test("label fakta tampil utuh", () => {
 test("docs/INDEX.md mencakup semua file kode dan dokumen", () => {
   const repo = new URL("../", import.meta.url);
   const index = readFileSync(new URL("docs/INDEX.md", repo), "utf8");
-  for (const dir of ["src", "scripts", "tests", "docs", "deploy"]) {
+  for (const dir of ["src", "scripts", "tests", "docs", "deploy", "qa", "qa/checks"]) {
     for (const f of readdirSync(new URL(`${dir}/`, repo))) {
-      if (f === "INDEX.md") continue;
+      if (["docs/INDEX.md", "qa/results", "qa/checks"].includes(`${dir}/${f}`)) continue;
       assert.ok(index.includes(`\`${dir}/${f}\``), `${dir}/${f} belum ada di indeks`);
     }
   }
+});
+
+test("indeks dan checkpoint QA sesuai isi qa/results", () => {
+  const qa = new URL("../qa", import.meta.url).pathname;
+  const reports = listReports(qa);
+  assert.equal(readFileSync(join(qa, "INDEX.md"), "utf8"), renderIndex(reports), "jalankan: npm run qa:index");
+  assert.equal(readFileSync(join(qa, "CHECKPOINT.md"), "utf8"), renderCheckpoint(qa, reports), "jalankan: npm run qa:index");
+});
+
+test("status laporan QA: berlaku, usang, belum selesai", () => {
+  const r = (cakupan, hasil = "LULUS") => ({ cakupan, hasil });
+  const states = classify([r("penuh", "BERJALAN"), r("parsial-T09"), r("penuh"), r("parsial-T09"), r("penuh")]).map((x) => x.state.split(/[ ,]/)[0]);
+  assert.deepEqual(states, ["BELUM", "BERLAKU", "BERLAKU", "USANG", "USANG"]);
 });

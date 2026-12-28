@@ -18,6 +18,13 @@
 | `scripts/serve.mjs` | Server pratinjau lokal |
 | `scripts/make-images.mjs` | Buat ulang gambar OG dan ikon (perlu Playwright) |
 | `tests/build.test.mjs` | Tes otomatis |
+| `qa/README.md` | Cara menjalankan dan aturan QA |
+| `qa/INDEX.md` | Daftar laporan, mana berlaku dan mana usang |
+| `qa/CHECKPOINT.md` | Titik terakhir QA dan temuan terbuka |
+| `qa/FINDINGS.md` | Riwayat temuan dan perbaikannya |
+| `qa/run.mjs`, `qa/lib.mjs` | Runner QA dan format laporan |
+| `qa/checks/static.mjs`, `qa/checks/browser.mjs` | Isi pemeriksaan |
+| `qa/results/` | Laporan berawalan waktu WIB |
 | `public/` | Aset disalin apa adanya (font, ikon, gambar OG) |
 | `vendor/` | marked, js-yaml |
 | `wrangler.toml` | Konfigurasi Cloudflare Pages |

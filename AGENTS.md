@@ -18,6 +18,7 @@ Rebuild sba.web.id (portofolio Salam Budiarto). Bahasa situs dan dokumentasi: In
 3. Tanpa dependensi npm. Alasan di [docs/DECISIONS.md](docs/DECISIONS.md).
 4. CSP ketat: tidak ada script atau style inline, tidak ada CDN.
 5. `npm test` harus lulus sebelum commit.
+6. Sebelum menyatakan pekerjaan selesai, jalankan `npm run qa` dan commit laporannya (lihat [qa/README.md](qa/README.md)). Mulai dari [qa/CHECKPOINT.md](qa/CHECKPOINT.md).
 
 ## Setiap checkpoint
 1. `npm test && npm run build`

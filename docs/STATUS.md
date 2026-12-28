@@ -1,8 +1,10 @@
 # Status (2026-12-29)
 
-**Selesai:** konten Markdown, generator, desain terang/gelap/cetak, tes, CI, dokumentasi.
+**Selesai:** konten Markdown (termasuk teks antarmuka), QA otomatis, generator, desain terang/gelap/cetak, tes, CI, dokumentasi.
 
-**Diverifikasi:** `npm test`; tampilan 1280 px dan 375 px (Chromium) tanpa luapan horizontal; CSP diuji di server lokal; CV tercetak 2 halaman A4.
+**QA:** lihat [qa/CHECKPOINT.md](../qa/CHECKPOINT.md).
+
+**Diverifikasi:** `npm test`, `npm run qa`; tampilan 1280 px dan 375 px (Chromium) tanpa luapan horizontal; CSP diuji di server lokal; CV tercetak 2 halaman A4.
 
 **Belum diverifikasi:** deploy nyata ke Cloudflare, perintah Wrangler, Firefox/Safari, pembaca layar, Lighthouse.
 
