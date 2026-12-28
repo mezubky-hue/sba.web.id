@@ -6,12 +6,13 @@
   --rule: #cbd8e4; --rail: #0369a1; --rail-soft: #e0f0fa; --signal: #f2a900; --on-rail: #ffffff;
   color-scheme: light;
 }
-:root[data-theme="dark"] {
+/* Tema gelap hanya untuk layar, agar hasil cetak selalu terang. */
+@media screen { :root[data-theme="dark"] {
   --paper: #0b1a2b; --surface: #12253b; --ink: #e8f0f8; --muted: #a3b7cc;
   --rule: #29415c; --rail: #5cc4f2; --rail-soft: #143250; --signal: #ffc23d; --on-rail: #06121f;
   color-scheme: dark;
-}
-@media (prefers-color-scheme: dark) {
+} }
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #0b1a2b; --surface: #12253b; --ink: #e8f0f8; --muted: #a3b7cc;
     --rule: #29415c; --rail: #5cc4f2; --rail-soft: #143250; --signal: #ffc23d; --on-rail: #06121f;
@@ -147,7 +148,7 @@ form .btn { justify-self: start; margin-top: 1rem; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 @media print {
-  :root, :root[data-theme] { --paper: #fff; --surface: #fff; --ink: #000; --muted: #333; --rule: #bbb; --rail: #000; --rail-soft: #fff; color-scheme: light; }
+  :root { --paper: #fff; --surface: #fff; --ink: #000; --muted: #333; --rule: #bbb; --rail: #000; --rail-soft: #fff; color-scheme: light; }
   body { font-size: 10.5pt; }
   .top, .foot, .actions, .skip { display: none !important; }
   .wrap { width: 100%; }

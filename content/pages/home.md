@@ -4,7 +4,7 @@ description: Portofolio Salam Budiarto, IT Specialist dan Programmer di Surabaya
 tagline: Saya membangun perangkat lunak dan solusi berbasis teknologi, dengan fokus pada arsitektur microservices.
 facts:
   - { value: "7+", label: tahun pengalaman }
-  - { value: "3,55", label: IPK dari 4,00 }
+  - { value: "3,55", label: "IPK dari 4,00" }
   - { value: "6+", label: sertifikasi }
   - { value: "100%", label: komitmen }
 ---

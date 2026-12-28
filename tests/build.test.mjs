@@ -63,3 +63,7 @@ test("parser frontmatter, escape, dan periode", () => {
   assert.equal(period("2022-01", ""), "Januari 2022 – sekarang");
   assert.equal(period("2013", "2018"), "2013 – 2018");
 });
+
+test("label fakta tampil utuh", () => {
+  assert.ok(readFileSync(join(out, "index.html"), "utf8").includes("<dt>IPK dari 4,00</dt>"));
+});

@@ -1,0 +1,7 @@
+# Alternatif: Workers Static Assets (tanpa kode Worker). Lihat docs/DEPLOY.md.
+name = "sba-web-id"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "../dist"
+not_found_handling = "404-page"

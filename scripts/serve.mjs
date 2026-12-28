@@ -18,7 +18,11 @@ createServer((req, res) => {
     if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
     const found = existsSync(file);
     if (!found) file = join(dist, "404.html");
-    res.writeHead(found ? 200 : 404, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
+    // Pakai header global dari _headers agar CSP diuji sama seperti di produksi.
+    const block = readFileSync(join(dist, "_headers"), "utf8").split("\n\n")[0].split("\n").slice(1);
+    const headers = Object.fromEntries(block.map((line) => line.trim().split(/: (.*)/s).slice(0, 2)));
+    delete headers["Strict-Transport-Security"];
+    res.writeHead(found ? 200 : 404, { ...headers, "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
     res.end(readFileSync(file));
   } catch (error) {
     res.writeHead(500, { "content-type": "text/plain; charset=utf-8" });

@@ -68,5 +68,12 @@ export function loadContent(root) {
       throw new Error(`${skill.source}: group harus salah satu dari ${SKILL_GROUPS.join(", ")}`);
     }
   }
+  // Koma tanpa tanda kutip di dalam { ... } memecah teks menjadi kunci baru tanpa nilai.
+  const inline = [...(content.site.nav ?? []), ...(content.site.links ?? []), ...(content.pages.home?.facts ?? [])];
+  for (const item of inline) {
+    for (const [key, value] of Object.entries(item)) {
+      if (value === null) throw new Error(`Teks terpotong di dekat "${key}": beri tanda kutip pada teks yang mengandung koma`);
+    }
+  }
   return content;
 }
