@@ -5,6 +5,7 @@
 | `AGENTS.md`, `CLAUDE.md` | Brief dan aturan untuk agent |
 | `README.md` | Ringkasan dan mulai cepat |
 | `content/site.md` | Data global: identitas, kontak, menu |
+| `content/ui.md` | Semua teks antarmuka |
 | `content/pages/` | Teks tiap halaman |
 | `content/experience/`, `content/education/` | Riwayat kerja dan pendidikan |
 | `content/certifications/`, `content/services/`, `content/skills/` | Sertifikasi, layanan, kemampuan |

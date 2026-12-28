@@ -60,8 +60,9 @@ test("parser frontmatter, escape, dan periode", () => {
   assert.deepEqual(parseDocument('---\nstart: 2020-01-02\n---\nisi').data, { start: "2020-01-02" });
   assert.throws(() => parseDocument("tanpa frontmatter", "x.md"), /x\.md/);
   assert.equal(esc(`<a b="c">&'`), "&lt;a b=&quot;c&quot;&gt;&amp;&#39;");
-  assert.equal(period("2022-01", ""), "Januari 2022 – sekarang");
-  assert.equal(period("2013", "2018"), "2013 – 2018");
+  const ui = { months: ["Januari"], present: "sekarang" };
+  assert.equal(period("2022-01", "", ui), "Januari 2022 – sekarang");
+  assert.equal(period("2013", "2018", ui), "2013 – 2018");
 });
 
 test("label fakta tampil utuh", () => {

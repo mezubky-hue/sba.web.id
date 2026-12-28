@@ -75,5 +75,12 @@ export function loadContent(root) {
       if (value === null) throw new Error(`Teks terpotong di dekat "${key}": beri tanda kutip pada teks yang mengandung koma`);
     }
   }
+  const ui = parseDocument(readFileSync(join(dir, "ui.md"), "utf8"), "content/ui.md").data;
+  content.ui = new Proxy(ui, {
+    get(target, key) {
+      if (typeof key === "string" && !target[key]) throw new Error(`content/ui.md: teks "${key}" kosong atau tidak ada`);
+      return target[key];
+    },
+  });
   return content;
 }

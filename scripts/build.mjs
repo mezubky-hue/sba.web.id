@@ -42,9 +42,9 @@ export function build(out = join(ROOT, "dist"), root = ROOT) {
   for (const [path, key, render] of ROUTES) {
     const page = content.pages[key];
     if (!page) throw new Error(`content/pages/${key}.md tidak ada`);
-    write(`${path}index.html`, t.layout({ site, page, path, main: render(content), assets, year }));
+    write(`${path}index.html`, t.layout({ site, ui: content.ui, page, path, main: render(content), assets, year }));
   }
-  write("404.html", t.layout({ site, page: content.pages["404"], path: "/404.html", main: t.notFound(content), assets, year, noindex: true }));
+  write("404.html", t.layout({ site, ui: content.ui, page: content.pages["404"], path: "/404.html", main: t.notFound(content), assets, year, noindex: true }));
 
   const urls = ROUTES.map(([path]) => `<url><loc>${t.esc(new URL(path, site.url).href)}</loc></url>`).join("");
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>\n`);

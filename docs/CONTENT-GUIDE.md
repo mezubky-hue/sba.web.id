@@ -10,6 +10,7 @@ Setiap file: frontmatter YAML di antara `---`, lalu teks Markdown. Bisa diedit l
 | Pendidikan | `content/education/` |
 | Sertifikat | `content/certifications/` |
 | Keahlian | `content/skills/` |
+| Judul bagian, tombol, label, pesan, nama bulan | `content/ui.md` |
 
 ## Menambah pekerjaan
 Buat `content/experience/2027-nama.md`:

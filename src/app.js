@@ -5,7 +5,7 @@ const $ = (s) => document.querySelector(s);
 const themeButton = $("[data-theme-toggle]");
 if (themeButton) {
   const dark = () => (root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
-  const label = () => (themeButton.textContent = dark() ? "Mode terang" : "Mode gelap");
+  const label = () => (themeButton.textContent = dark() ? themeButton.dataset.light : themeButton.dataset.dark);
   themeButton.hidden = false;
   label();
   themeButton.addEventListener("click", () => {
@@ -36,9 +36,9 @@ if (copyButton && navigator.clipboard) {
   copyButton.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(copyButton.dataset.copy);
-      copyButton.textContent = "Tersalin";
+      copyButton.textContent = copyButton.dataset.done;
     } catch {
-      copyButton.textContent = "Gagal menyalin";
+      copyButton.textContent = copyButton.dataset.failed;
     }
   });
 }
@@ -60,19 +60,19 @@ if (form) {
     if (!endpoint) {
       const body = `${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`;
       location.href = `mailto:${email}?subject=${encodeURIComponent(data.get("subject"))}&body=${encodeURIComponent(body)}`;
-      status.textContent = `Draf email dibuka. Tekan kirim di aplikasi email Anda. Jika tidak terbuka, kirim ke ${email}.`;
+      status.textContent = form.dataset.draft;
       return;
     }
     const button = form.querySelector("[type=submit]");
     button.disabled = true;
-    status.textContent = "Mengirim pesan…";
+    status.textContent = form.dataset.sending;
     try {
       const response = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error(response.status);
       form.reset();
-      status.textContent = "Pesan terkirim.";
+      status.textContent = form.dataset.sent;
     } catch {
-      status.textContent = `Pesan gagal terkirim. Silakan kirim email langsung ke ${email}.`;
+      status.textContent = form.dataset.failed;
     } finally {
       button.disabled = false;
     }
