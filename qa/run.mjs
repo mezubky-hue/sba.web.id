@@ -14,6 +14,7 @@ import robustTasks from "./checks/robust.mjs";
 import advancedTasks from "./checks/advanced.mjs";
 import portabilityTasks from "./checks/portability.mjs";
 import assuranceTasks from "./checks/assurance.mjs";
+import journeyTasks from "./checks/journeys.mjs";
 
 const QA = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -37,7 +38,7 @@ const NOT_TESTED = [
 ];
 
 const only = args.find((a) => a.startsWith("--only="))?.slice(7).split(",");
-const allTasks = [...staticTasks, ...browserTasks, ...robustTasks, ...advancedTasks, ...portabilityTasks, ...assuranceTasks];
+const allTasks = [...staticTasks, ...browserTasks, ...robustTasks, ...advancedTasks, ...portabilityTasks, ...assuranceTasks, ...journeyTasks];
 const tasks = allTasks.filter((t) => !only || only.includes(t.id)).map((t) => ({ ...t, checks: [] }));
 if (!tasks.length) throw new Error("Tidak ada tugas yang cocok dengan --only");
 

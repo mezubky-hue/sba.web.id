@@ -20,13 +20,15 @@ Risiko = peluang × dampak (1–3). Skor tinggi dikerjakan lebih dulu.
 | K5 | Tampil rusak di perangkat tertentu | 2 | 2 | 4 | T09, T10, T14, M03 |
 | K6 | Deploy gagal | 1 | 3 | 3 | T17, M05 |
 | K7 | Kode mati dan dokumen menyimpang | 2 | 1 | 2 | T08, T20, T24, T26 |
+| K8 | Pengunjung buntu saat skrip atau jaringan gagal | 2 | 3 | 6 | T28, T29 |
+| K9 | Alur antarhalaman terputus | 1 | 3 | 3 | T27 |
 
 ## 3. Keterlacakan permintaan pemilik
 
 | ID | Permintaan | Diuji oleh |
 |---|---|---|
 | R1 | Semua data dari Markdown, mudah diubah | T03, T13 |
-| R2 | Nyaman bagi pengguna | T09, T10, T11, T12, T14, T15 |
+| R2 | Nyaman bagi pengguna | T09, T10, T11, T12, T14, T15, T27, T28, T29 |
 | R3 | Deploy Cloudflare Pages, aset ikut, tanpa R2 | T02, T17 |
 | R4 | Biaya nol, tanpa kartu kredit dan nomor HP | T16, T22 |
 | R5 | Dokumentasi agar konteks tidak hilang | T08, T26 |
@@ -46,6 +48,14 @@ Risiko = peluang × dampak (1–3). Skor tinggi dikerjakan lebih dulu.
 | T26 | Keterlacakan: tiap permintaan punya tugas yang ada | lengkap |
 
 Manual (M01–M05): [MANUAL.md](MANUAL.md).
+
+## Tugas fase 5
+
+| ID | Isi | Ambang lulus |
+|---|---|---|
+| T27 | Perjalanan pengguna: menu dan semua tautan internal, di ponsel dan desktop, tombol kembali | semua sampai tujuan |
+| T28 | Kondisi gagal: skrip, gaya, atau font tidak termuat; penyimpanan browser ditolak | situs tetap bisa dipakai |
+| T29 | Formulir: pesan sangat panjang, layanan tidak menjawab, klik ganda | tidak buntu, tidak terkirim ganda |
 
 ## 5. Kriteria
 

@@ -30,6 +30,7 @@
 | `qa/checks/robust.mjs`, `qa/checks/advanced.mjs` | Fase 2: salah edit, aksesibilitas lanjutan, performa |
 | `qa/checks/portability.mjs` | Fase 3: portabilitas, Cloudflare, server, uji QA |
 | `qa/checks/assurance.mjs` | Fase 4 sesuai rencana |
+| `qa/checks/journeys.mjs` | Fase 5: perjalanan pengguna dan kondisi gagal |
 | `qa/baseline/facts.json` | Fakta dari situs lama sebagai pembanding |
 | `qa/MANUAL.md` | Daftar uji manual untuk pemilik |
 | `vendor/manifest.json` | Versi dan sidik jari pustaka |
