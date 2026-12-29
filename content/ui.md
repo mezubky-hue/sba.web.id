@@ -55,6 +55,7 @@ form_message: Pesan
 form_send: Kirim pesan
 form_open_mail: Buka di aplikasi email
 status_draft: "Draf email dibuka. Tekan kirim di aplikasi email Anda. Jika tidak terbuka, kirim ke {email}."
+status_long: "Pesan panjang sudah disalin. Tempel di email yang terbuka, lalu kirim. Jika tidak terbuka, kirim ke {email}."
 status_sending: Mengirim pesan…
 status_sent: Pesan terkirim.
 status_failed: "Pesan gagal terkirim. Silakan kirim email langsung ke {email}."

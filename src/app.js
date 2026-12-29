@@ -40,6 +40,9 @@ if (menuButton) {
   });
 }
 
+// Menu sudah berfungsi (lihat theme.js).
+root.dataset.ready = "true";
+
 const copyButton = $("[data-copy]");
 if (copyButton && navigator.clipboard) {
   copyButton.hidden = false;
@@ -63,27 +66,51 @@ const form = $("[data-contact]");
 if (form) {
   form.hidden = false;
   const status = form.querySelector(".status");
+  // Lewat klik tautan, bukan location.href, agar halaman tidak dianggap berpindah.
+  const openMail = (/** @type {string} */ url) => {
+    const link = document.createElement("a");
+    link.href = url;
+    link.click();
+  };
+  let busy = false;
   form.addEventListener("submit", async (/** @type {Event} */ event) => {
     event.preventDefault();
+    if (busy) return;
     const data = new FormData(form);
     const { email, endpoint } = form.dataset;
     if (!endpoint) {
       const body = `${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`;
-      location.href = `mailto:${email}?subject=${encodeURIComponent(String(data.get("subject")))}&body=${encodeURIComponent(body)}`;
+      const base = `mailto:${email}?subject=${encodeURIComponent(String(data.get("subject")))}`;
+      const full = `${base}&body=${encodeURIComponent(body)}`;
+      // Sebagian aplikasi email memotong tautan di atas ±2000 karakter.
+      if (full.length > 2000 && navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(body);
+          openMail(base);
+          status.textContent = form.dataset.long;
+          return;
+        } catch {}
+      }
+      openMail(full);
       status.textContent = form.dataset.draft;
       return;
     }
     const button = form.querySelector("[type=submit]");
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), 15000);
+    busy = true;
     button.disabled = true;
     status.textContent = form.dataset.sending;
     try {
-      const response = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      const response = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" }, signal: abort.signal });
       if (!response.ok) throw new Error(String(response.status));
       form.reset();
       status.textContent = form.dataset.sent;
     } catch {
       status.textContent = form.dataset.failed;
     } finally {
+      clearTimeout(timer);
+      busy = false;
       button.disabled = false;
     }
   });

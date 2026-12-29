@@ -2,6 +2,11 @@
 
 Terbaru di atas. Setiap checkpoint: apa yang dikerjakan, hasil verifikasi, langkah berikutnya.
 
+## 2026-12-29 — Checkpoint 11: QA fase 5
+
+- T27–T29: perjalanan pengguna, kondisi gagal, formulir sulit.
+- Ditemukan dan diperbaiki Q-23 s.d. Q-26.
+
 ## 2026-12-29 — Checkpoint 10: QA fase 4
 
 - Rencana berbasis risiko (`qa/PLAN.md`), T20–T26, uji manual (`qa/MANUAL.md`).

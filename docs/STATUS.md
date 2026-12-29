@@ -1,6 +1,6 @@
 # Status (2026-12-29)
 
-**Selesai:** konten Markdown (termasuk teks antarmuka), QA otomatis empat fase (26 tugas), validasi input, generator, desain terang/gelap/cetak, tes, CI, dokumentasi.
+**Selesai:** konten Markdown (termasuk teks antarmuka), QA otomatis lima fase (29 tugas), validasi input, generator, desain terang/gelap/cetak, tes, CI, dokumentasi.
 
 **QA:** lihat [qa/CHECKPOINT.md](../qa/CHECKPOINT.md).
 

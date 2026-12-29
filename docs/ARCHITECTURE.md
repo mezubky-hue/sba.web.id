@@ -13,4 +13,6 @@ Menambah halaman: buat `content/pages/x.md`, tulis fungsi di `templates.mjs`, da
 
 ## Formulir kontak
 
+Pesan yang tautannya melebihi 2000 karakter disalin ke papan klip. Pengiriman ke endpoint dibatalkan setelah 15 detik.
+
 `form_endpoint` kosong: membuka aplikasi email pengunjung (tidak ada data yang dikirim situs). Diisi: `POST` multipart dengan header `Accept: application/json`; CSP otomatis mengizinkan domain tersebut. Layanan yang butuh kunci tersembunyi memerlukan field tambahan di template.

@@ -225,7 +225,7 @@ export function contact(c) {
   <section aria-labelledby="pesan"><h2 id="pesan">${esc(ui.form_heading)}</h2>
     <noscript><p>${esc(fill(ui.form_noscript, { email: site.email }))}</p></noscript>
     <form data-contact data-email="${esc(site.email)}" data-endpoint="${esc(site.form_endpoint ?? "")}"
-      data-draft="${esc(fill(ui.status_draft, { email: site.email }))}" data-sending="${esc(ui.status_sending)}" data-sent="${esc(ui.status_sent)}" data-failed="${esc(fill(ui.status_failed, { email: site.email }))}" hidden>
+      data-draft="${esc(fill(ui.status_draft, { email: site.email }))}" data-long="${esc(fill(ui.status_long, { email: site.email }))}" data-sending="${esc(ui.status_sending)}" data-sent="${esc(ui.status_sent)}" data-failed="${esc(fill(ui.status_failed, { email: site.email }))}" hidden>
       <label for="f-name">${esc(ui.form_name)}</label><input id="f-name" name="name" autocomplete="name" required maxlength="100">
       <label for="f-email">${esc(ui.form_email)}</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150">
       <label for="f-subject">${esc(ui.form_subject)}</label><input id="f-subject" name="subject" required maxlength="150">

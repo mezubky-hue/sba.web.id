@@ -24,3 +24,7 @@
 | Q-20 | CI memakai `checkout` dan `setup-node` v4 (Node 20 usang) | T22 | Diperbaiki: v7 |
 | Q-21 | Kelas CSS `route-block` tidak dipakai | T24 | Diperbaiki |
 | Q-22 | Tanggal kerja dipangkas menjadi bulan saat migrasi | T25 | Diperbaiki: tanggal lengkap dipulihkan |
+| Q-23 | Menu ponsel hilang bila skrip utama gagal dimuat | T28 | Diperbaiki (`theme.js`) |
+| Q-24 | Tombol kirim terkunci selamanya bila layanan formulir diam | T29 | Diperbaiki: batas 15 detik |
+| Q-25 | Pesan panjang menghasilkan tautan email di atas 2000 karakter | T29 | Diperbaiki: isi disalin ke papan klip |
+| Q-26 | Pengiriman ganda lewat skrip (tidak bisa lewat klik biasa) | T29 | Diperbaiki sebagai pengaman |
