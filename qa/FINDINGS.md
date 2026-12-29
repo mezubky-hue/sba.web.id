@@ -19,3 +19,8 @@
 | Q-15 | `npm test` gagal pada checkout Windows (CRLF) | T16 (disimulasikan di Linux) | Diperbaiki (`.gitattributes`) |
 | Q-16 | Klaim Node 18+ tidak pernah diuji | T16 | Diperbaiki: minimal Node 22 |
 | Q-17 | Server pratinjau: status 200 untuk alamat keluar folder (tanpa kebocoran file), 500 untuk URL rusak | T18 | Diperbaiki: 404 dan 400 |
+| Q-18 | Skrip browser tidak lolos pemeriksaan tipe | T20 | Diperbaiki (`app.js`) |
+| Q-19 | Format dokumen tidak lolos lint | T20 | Diperbaiki |
+| Q-20 | CI memakai `checkout` dan `setup-node` v4 (Node 20 usang) | T22 | Diperbaiki: v7 |
+| Q-21 | Kelas CSS `route-block` tidak dipakai | T24 | Diperbaiki |
+| Q-22 | Tanggal kerja dipangkas menjadi bulan saat migrasi | T25 | Diperbaiki: tanggal lengkap dipulihkan |

@@ -10,6 +10,7 @@ npm run qa -- --prune             # hapus laporan yang ditandai USANG
 Tugas browser (T09–T12, T14, T15) perlu Playwright + Chromium. Bila tidak terpasang global, set `PLAYWRIGHT_PATH`. Tanpa Playwright, tugas itu tercatat DILEWATI (bukan lulus).
 
 ## Aturan
+
 - Nama laporan: `results/YYYY-MM-DD_HHMMSS_qa-<cakupan>.md`, waktu WIB.
 - Laporan ditulis ulang setelah setiap tugas. Jika terputus, statusnya `BERJALAN`: jalankan ulang.
 - **BERLAKU:** laporan selesai terbaru untuk cakupannya. **USANG:** sudah digantikan, aman dihapus (riwayat tetap ada di git).

@@ -1,8 +1,8 @@
 ---
 role: Ticketing Officer / Front Liner
 organization: PT. Kereta Api Pariwisata, Daerah Operasi V
-start: "2019-12"
-end: "2021-12"
+start: "2019-12-31"
+end: "2021-12-31"
 station: Kereta Api Pariwisata
 summary: Penjualan tiket, layanan pelanggan, dan pelaporan dengan tingkat kesalahan transaksi di bawah 1%.
 skills: [Metode layanan 7S, Sistem reservasi, Manajemen transaksi]

@@ -32,7 +32,9 @@ const REQUIRED = {
 };
 export const SKILL_GROUPS = ["teknis", "proyek", "nonteknis"];
 
-const DATE = /^\d{4}(-(0[1-9]|1[0-2]))?$/;
+const DATE = /^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/;
+// Tolak tanggal yang tidak ada di kalender, misalnya 2024-02-30.
+const isDate = (v) => DATE.test(v) && (v.length < 10 || new Date(`${v}T00:00:00Z`).toISOString().startsWith(v));
 const isUrl = (v, protocols = ["https:", "http:"]) => {
   try {
     return protocols.includes(new URL(v).protocol);
@@ -69,7 +71,7 @@ function validate(data, type, label) {
   if (REQUIRED[type].includes("order") && typeof data.order !== "number") fail("order", "harus angka tanpa tanda kutip");
   if (type === "experience" || type === "education") {
     for (const key of ["start", "end"]) {
-      if (data[key] && !DATE.test(String(data[key]))) fail(key, 'harus "TTTT" atau "TTTT-BB", contoh "2024-06"');
+      if (data[key] && !isDate(String(data[key]))) fail(key, 'harus "TTTT", "TTTT-BB", atau "TTTT-BB-HH", contoh "2024-06-04"');
     }
     const end = String(data.end ?? "");
     if (end && end < String(data.start).slice(0, end.length)) fail("end", "lebih awal daripada start");

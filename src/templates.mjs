@@ -3,8 +3,9 @@ export const esc = (v) =>
   String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 export function formatDate(value, ui) {
-  const [year, month] = String(value).split("-");
-  return month ? `${ui.months[Number(month) - 1]} ${year}` : year;
+  const [year, month, day] = String(value).split("-");
+  if (!month) return year;
+  return `${day ? `${Number(day)} ` : ""}${ui.months[Number(month) - 1]} ${year}`;
 }
 export const period = (start, end, ui) => `${formatDate(start, ui)} – ${end ? formatDate(end, ui) : ui.present}`;
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (match, key) => values[key] ?? match);
@@ -101,7 +102,7 @@ const pageHead = (page, extra = "") =>
 function route({ experience, education, ui }) {
   const stops = [...education, ...experience].sort((a, b) => String(a.start).localeCompare(String(b.start)));
   if (!stops.length) return "";
-  return `<section class="wrap route-block" aria-labelledby="rute">
+  return `<section class="wrap" aria-labelledby="rute">
   <h2 id="rute">${esc(ui.route_heading)}</h2>
   <ol class="route">${stops
     .map((s) => {

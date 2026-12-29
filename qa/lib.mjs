@@ -31,17 +31,20 @@ cakupan: "${meta.scope}"
 hasil: "${overall(tasks)}"
 checkpoint: "${done}/${tasks.length}"
 ---
+
 # Laporan QA ${meta.time}
 
 ## Checkpoint
+
 ${tasks.map((t) => `- [${t.status ? "x" : " "}] ${t.id} ${t.title}: ${t.status ?? "belum"}${t.at ? ` (${t.at})` : ""}`).join("\n")}
 
 ## Rincian
 ${tasks
   .filter((t) => t.status)
-  .map((t) => `### ${t.id} ${t.title} — ${t.status}\n${t.checks.length ? `| Hasil | Pemeriksaan | Catatan |\n|---|---|---|\n${t.checks.map((c) => `| ${c.status} | ${cell(c.name)} | ${cell(c.note)} |`).join("\n")}` : "Tidak ada pemeriksaan."}\n`)
+  .map((t) => `### ${t.id} ${t.title} — ${t.status}\n\n${t.checks.length ? `| Hasil | Pemeriksaan | Catatan |\n|---|---|---|\n${t.checks.map((c) => `| ${c.status} | ${cell(c.name)} | ${cell(c.note)} |`).join("\n")}` : "Tidak ada pemeriksaan."}\n`)
   .join("\n")}
 ## Tidak diuji oleh runner
+
 ${notTested.map((n) => `- ${n}`).join("\n")}
 `;
 }
@@ -90,7 +93,7 @@ export function renderCheckpoint(qaDir, reports) {
   const latest = reports.find((r) => r.cakupan === "penuh");
   if (!latest) return `${head}Belum ada QA penuh. Jalankan \`npm run qa\`.\n`;
   const text = readFileSync(join(qaDir, "results", latest.file), "utf8");
-  const tasks = /## Checkpoint\n([\s\S]*?)\n\n## /.exec(text)?.[1] ?? "";
+  const tasks = /## Checkpoint\n+([\s\S]*?)\n\n## /.exec(text)?.[1] ?? "";
   const open = text.split("\n").filter((line) => /^\| (GAGAL|PERINGATAN) \|/.test(line));
   const next =
     latest.hasil === "BERJALAN"
@@ -98,7 +101,7 @@ export function renderCheckpoint(qaDir, reports) {
       : open.length
         ? "Tindak lanjuti temuan di bawah, lalu jalankan `npm run qa`. Riwayatnya di [FINDINGS.md](FINDINGS.md)."
         : "Tidak ada temuan terbuka.";
-  return `${head}Laporan: [${latest.file}](results/${latest.file})\nWaktu: ${latest.waktu}. Commit: ${latest.commit}. Hasil: **${latest.hasil}** (${latest.checkpoint} tugas).\n\n## Tugas\n${tasks}\n\n## Temuan terbuka\n${open.length ? `| Hasil | Pemeriksaan | Catatan |\n|---|---|---|\n${open.join("\n")}` : "Tidak ada."}\n\n## Langkah berikutnya\n${next}\n`;
+  return `${head}Laporan: [${latest.file}](results/${latest.file})\nWaktu: ${latest.waktu}. Commit: ${latest.commit}. Hasil: **${latest.hasil}** (${latest.checkpoint} tugas).\n\n## Tugas\n\n${tasks}\n\n## Temuan terbuka\n\n${open.length ? `| Hasil | Pemeriksaan | Catatan |\n|---|---|---|\n${open.join("\n")}` : "Tidak ada."}\n\n## Langkah berikutnya\n\n${next}\n`;
 }
 
 export function writeIndex(qaDir) {

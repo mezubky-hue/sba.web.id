@@ -6,6 +6,7 @@ Laporan: [2026-12-29_042525_qa-penuh.md](results/2026-12-29_042525_qa-penuh.md)
 Waktu: 2026-12-29 04:25 WIB. Commit: 0b9519f + perubahan belum di-commit. Hasil: **GAGAL** (26/26 tugas).
 
 ## Tugas
+
 - [x] T01 Tes otomatis: LULUS (04:25)
 - [x] T02 Ukuran hasil build: LULUS (04:25)
 - [x] T03 Konten Markdown: LULUS (04:25)
@@ -34,6 +35,7 @@ Waktu: 2026-12-29 04:25 WIB. Commit: 0b9519f + perubahan belum di-commit. Hasil:
 - [x] T26 Keterlacakan: LULUS (04:25)
 
 ## Temuan terbuka
+
 | Hasil | Pemeriksaan | Catatan |
 |---|---|---|
 | GAGAL | tipe skrip browser (tsc --checkJs) | src/app.js(3,12): error TS7006: Parameter 's' implicitly has an 'any' type.; src/app.js(9,81): error TS2339: Property 'content' does not exist on type 'Element'.; src/app.js(29,16): error TS7006: Parameter 'open' implicitly has an 'any' type.; src/app.js(65,42): error TS7006: Parameter 'event' implicitly has an 'any' type.; src/app.js(71,69): error TS2345: Argument of type 'FormDataEntryValue \| null' is not assignable to parameter of type 'string \| number \| boolean'. |
@@ -44,4 +46,5 @@ Waktu: 2026-12-29 04:25 WIB. Commit: 0b9519f + perubahan belum di-commit. Hasil:
 | PERINGATAN | fakta situs lama masih tampil di experience/index.html | 31 Desember 2019; 31 Desember 2021; 4 Juni 2018; 23 November 2019 |
 
 ## Langkah berikutnya
+
 Tindak lanjuti temuan di bawah, lalu jalankan `npm run qa`. Riwayatnya di [FINDINGS.md](FINDINGS.md).

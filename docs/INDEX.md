@@ -3,6 +3,7 @@
 | Path | Isi |
 |---|---|
 | `AGENTS.md`, `CLAUDE.md` | Brief dan aturan untuk agent |
+| `.markdownlint-cli2.jsonc` | Aturan lint dokumen |
 | `.gitattributes` | Akhiri baris LF di semua sistem |
 | `README.md` | Ringkasan dan mulai cepat |
 | `content/site.md` | Data global: identitas, kontak, menu |

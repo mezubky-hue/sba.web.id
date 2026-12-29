@@ -13,6 +13,7 @@ Setiap file: frontmatter YAML di antara `---`, lalu teks Markdown. Bisa diedit l
 | Judul bagian, tombol, label, pesan, nama bulan | `content/ui.md` |
 
 ## Menambah pekerjaan
+
 Buat `content/experience/2027-nama.md`:
 
 ```markdown
@@ -28,13 +29,16 @@ skills: [Go, PostgreSQL]
 ### Tanggung jawab
 - ...
 ```
+
 `end: ""` berarti masih berjalan. `station` adalah label pendek di "Rute sejauh ini" (usahakan 2–3 kata). Isi `end` pada pekerjaan sebelumnya.
 
 ## Menambah sertifikat
+
 Wajib: `title`, `issuer`, `order` (urutan). Opsional: `year`, `number`, `result`, `url`.
 
 ## Aturan penting
-- Tanggal: `"TTTT"` atau `"TTTT-BB"`; `end` tidak boleh lebih awal dari `start`.
+
+- Tanggal: `"TTTT"`, `"TTTT-BB"`, atau `"TTTT-BB-HH"`; `end` tidak boleh lebih awal dari `start`.
 - `whatsapp`: angka saja, diawali kode negara. Tautan harus `http(s)`, `form_endpoint` harus `https`.
 - `phone_display`, `whatsapp`, dan `birth` boleh dikosongkan.
 - Teks yang mengandung koma di dalam `{ ... }` atau `[ ... ]` harus diberi tanda kutip.

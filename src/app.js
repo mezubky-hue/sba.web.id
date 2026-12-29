@@ -1,12 +1,13 @@
 // Peningkatan progresif: situs tetap terbaca tanpa JavaScript.
 const root = document.documentElement;
+/** @param {string} s @returns {any} */
 const $ = (s) => document.querySelector(s);
 
 // Samakan warna bilah browser dengan tema yang dipilih pengguna.
 const syncBar = () => {
   if (!root.dataset.theme) return;
   const paper = getComputedStyle(root).getPropertyValue("--paper").trim();
-  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => (meta.content = paper));
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.setAttribute("content", paper));
 };
 syncBar();
 
@@ -26,7 +27,7 @@ if (themeButton) {
 
 const menuButton = $("[data-menu]");
 if (menuButton) {
-  const set = (open) => {
+  const set = (/** @type {boolean} */ open) => {
     menuButton.setAttribute("aria-expanded", String(open));
     $("#menu").classList.toggle("open", open);
   };
@@ -62,13 +63,13 @@ const form = $("[data-contact]");
 if (form) {
   form.hidden = false;
   const status = form.querySelector(".status");
-  form.addEventListener("submit", async (event) => {
+  form.addEventListener("submit", async (/** @type {Event} */ event) => {
     event.preventDefault();
     const data = new FormData(form);
     const { email, endpoint } = form.dataset;
     if (!endpoint) {
       const body = `${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`;
-      location.href = `mailto:${email}?subject=${encodeURIComponent(data.get("subject"))}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent(String(data.get("subject")))}&body=${encodeURIComponent(body)}`;
       status.textContent = form.dataset.draft;
       return;
     }
@@ -77,7 +78,7 @@ if (form) {
     status.textContent = form.dataset.sending;
     try {
       const response = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
-      if (!response.ok) throw new Error(response.status);
+      if (!response.ok) throw new Error(String(response.status));
       form.reset();
       status.textContent = form.dataset.sent;
     } catch {

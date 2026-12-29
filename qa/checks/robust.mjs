@@ -35,6 +35,7 @@ function input(ctx, t) {
   const job = "content/experience/2018-it-support.md";
 
   rejects("bulan tidak valid ditolak", job, "start", '"2018-13"');
+  rejects("tanggal yang tidak ada di kalender ditolak", job, "start", '"2018-02-30"');
   rejects("format tanggal bebas ditolak", job, "start", '"Juni 2018"');
   rejects("selesai sebelum mulai ditolak", job, "end", '"2001-01"');
   rejects("daftar keahlian bukan list ditolak", job, "skills", "Go, PHP");

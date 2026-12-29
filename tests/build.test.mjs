@@ -65,6 +65,7 @@ test("parser frontmatter, escape, dan periode", () => {
   const ui = { months: ["Januari"], present: "sekarang" };
   assert.equal(period("2022-01", "", ui), "Januari 2022 – sekarang");
   assert.equal(period("2013", "2018", ui), "2013 – 2018");
+  assert.equal(period("2018-01-04", "", ui), "4 Januari 2018 – sekarang");
 });
 
 test("label fakta tampil utuh", () => {

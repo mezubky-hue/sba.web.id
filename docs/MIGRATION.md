@@ -5,6 +5,7 @@ Astro v5.14.8, halaman: `/`, `/about/`, `/skills/`, `/experience/`, `/certificat
 Repo ini kosong (hanya README) saat mulai. Kode sumber situs lama tidak tersedia; isi diambil dari halaman live lewat alat pembaca web yang merangkum.
 
 ## Celah: perlu diperiksa pemilik
+
 1. **Telepon (selesai, 2026-12-29):** tautan lama `+6289813894448` salah satu digit. Pemilik memastikan `62898 1389 448`.
 2. **Redaksi** paragraf disusun ulang dari ringkasan, bukan salinan kata per kata.
 3. **Gambar/ikon** situs lama tidak disalin (tidak ada gambar isi di halaman; favicon dan gambar OG dibuat baru).

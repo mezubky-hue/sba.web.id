@@ -3,10 +3,12 @@
 Disusun 2026-12-29. Berlaku untuk fase 4 dan seterusnya; fase 1–3 dipetakan di tabel keterlacakan.
 
 ## 1. Tujuan dan ruang lingkup
+
 Memastikan situs memenuhi permintaan pemilik, aman diedit lewat Markdown, dan siap di-deploy.
 Di dalam lingkup: repo ini dan hasil build. Di luar lingkup sampai ada deploy: perilaku di Cloudflare.
 
 ## 2. Pendekatan: berbasis risiko
+
 Risiko = peluang × dampak (1–3). Skor tinggi dikerjakan lebih dulu.
 
 | ID | Risiko | P | D | Skor | Mitigasi |
@@ -20,6 +22,7 @@ Risiko = peluang × dampak (1–3). Skor tinggi dikerjakan lebih dulu.
 | K7 | Kode mati dan dokumen menyimpang | 2 | 1 | 2 | T08, T20, T24, T26 |
 
 ## 3. Keterlacakan permintaan pemilik
+
 | ID | Permintaan | Diuji oleh |
 |---|---|---|
 | R1 | Semua data dari Markdown, mudah diubah | T03, T13 |
@@ -31,6 +34,7 @@ Risiko = peluang × dampak (1–3). Skor tinggi dikerjakan lebih dulu.
 | R7 | Profesional dan best practice | T01, T04, T05, T06, T07, T18, T19, T20, T21, T23, T24 |
 
 ## 4. Tugas fase 4
+
 | ID | Isi | Ambang lulus |
 |---|---|---|
 | T20 | Analisis statis: sintaks JS, tipe skrip browser, lint dokumen | tanpa error |
@@ -44,12 +48,15 @@ Risiko = peluang × dampak (1–3). Skor tinggi dikerjakan lebih dulu.
 Manual (M01–M05): [MANUAL.md](MANUAL.md).
 
 ## 5. Kriteria
+
 - **Masuk:** `main` sinkron, `npm test` lulus.
 - **Keluar:** tanpa GAGAL; tiap PERINGATAN dan DILEWATI punya alasan; temuan tercatat di `FINDINGS.md`; laporan berlaku di-commit.
 - **Berhenti:** temuan K1 (data salah) yang hanya bisa diputuskan pemilik dicatat sebagai terbuka, tidak ditebak.
 
 ## 6. Tingkat keparahan
+
 Kritis (situs tidak bisa dipakai atau data salah), Sedang (fitur terganggu), Ringan (kerapian).
 
 ## 7. Sengaja tidak dilakukan
+
 Uji beban (situs statis di CDN) dan perbandingan screenshot di CI (hasil render berbeda antar mesin).
