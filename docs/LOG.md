@@ -3,6 +3,7 @@
 Terbaru di atas. Setiap checkpoint: apa yang dikerjakan, hasil verifikasi, langkah berikutnya.
 
 ## 2026-12-29 — Checkpoint 10: QA fase 4
+
 - Rencana berbasis risiko (`qa/PLAN.md`), T20–T26, uji manual (`qa/MANUAL.md`).
 - Putaran pertama: gagal T20, T22, T24 dan peringatan T25 (Q-18 s.d. Q-22); diperbaiki setelah sesi sempat terputus.
 
