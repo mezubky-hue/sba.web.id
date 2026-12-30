@@ -14,7 +14,7 @@ const all = (ctx, t, name, test, level = "check") => {
 };
 
 function unit(ctx, t) {
-  const run = spawnSync(process.execPath, ["--test", "--test-reporter=tap", ...readdirSync(join(ctx.root, "tests")).map((f) => join("tests", f))], { cwd: ctx.root, encoding: "utf8" });
+  const run = spawnSync(process.execPath, ["--test", "--test-reporter=tap", ...readdirSync(join(ctx.root, "tests")).filter((f) => f.endsWith(".mjs")).map((f) => join("tests", f))], { cwd: ctx.root, encoding: "utf8" });
   const count = (key) => new RegExp(`^# ${key} (\\d+)`, "m").exec(run.stdout)?.[1] ?? "?";
   t.check("npm test", run.status === 0, `lulus ${count("pass")}, gagal ${count("fail")}`);
 }

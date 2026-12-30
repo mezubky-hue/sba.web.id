@@ -9,7 +9,7 @@ import { fixtureRoot } from "../fixture.mjs";
 
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (["node_modules", ".git", "dist"].includes(e.name) ? [] : walk(join(dir, e.name))) : [join(dir, e.name)]));
 const sha = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
-const testFiles = (root) => readdirSync(join(root, "tests")).map((f) => join("tests", f));
+const testFiles = (root) => readdirSync(join(root, "tests")).filter((f) => f.endsWith(".mjs")).map((f) => join("tests", f));
 
 // Alat opsional: bila tidak terpasang, dicatat DILEWATI.
 function tool(t, name, command, args, cwd) {

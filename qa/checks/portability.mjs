@@ -23,7 +23,7 @@ function copyRepo(root, target) {
 
 function runProject(cwd) {
   const env = { ...process.env, NODE_PATH: "" };
-  const files = readdirSync(join(cwd, "tests")).map((f) => join("tests", f));
+  const files = readdirSync(join(cwd, "tests")).filter((f) => f.endsWith(".mjs")).map((f) => join("tests", f));
   const tests = spawnSync(process.execPath, ["--test", "--test-reporter=tap", ...files], { cwd, env, encoding: "utf8" });
   const build = spawnSync(process.execPath, ["scripts/build.mjs"], { cwd, env, encoding: "utf8" });
   const failed = tests.stdout.split("\n").filter((l) => /^not ok/.test(l)).join("; ");
@@ -106,7 +106,8 @@ async function selftest(ctx, t) {
     const after = before.replace(from, () => to);
     writeFileSync(join(tmp, file), after);
     let caught = false;
-    const fake = { check: (_, ok) => (caught ||= !ok), warn: () => {}, skip: () => {} };
+    const catches = (_, ok) => (caught ||= !ok);
+    const fake = { check: catches, warn: catches, skip: () => {} };
     await staticTasks.find((x) => x.id === id).run({ ...ctx, dist: tmp }, fake);
     t.check(name, before !== after && caught, before === after ? "cacat uji tidak tersisipkan" : "");
     rmSync(tmp, { recursive: true, force: true });
