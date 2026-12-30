@@ -38,6 +38,8 @@ Wajib: `title`, `issuer`, `order` (urutan). Opsional: `year`, `number`, `result`
 
 ## Aturan penting
 
+- Ubah hanya `content/`. Folder `tests/fixtures/` adalah data uji dan tidak tampil di situs.
+
 - Tanggal: `"TTTT"`, `"TTTT-BB"`, atau `"TTTT-BB-HH"`; `end` tidak boleh lebih awal dari `start`.
 - `whatsapp`: angka saja, diawali kode negara. Tautan harus `http(s)`, `form_endpoint` harus `https`.
 - `phone_display`, `whatsapp`, dan `birth` boleh dikosongkan.

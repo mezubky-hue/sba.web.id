@@ -11,6 +11,9 @@ Tugas browser (T09–T12, T14, T15) perlu Playwright + Chromium. Bila tidak terp
 
 ## Aturan
 
+- Pemeriksaan yang butuh nilai tertentu memakai `tests/fixtures/content`, bukan isi asli.
+- Batas yang bergantung pada panjang isi hanya PERINGATAN.
+
 - Nama laporan: `results/YYYY-MM-DD_HHMMSS_qa-<cakupan>.md`, waktu WIB.
 - Laporan ditulis ulang setelah setiap tugas. Jika terputus, statusnya `BERJALAN`: jalankan ulang.
 - **BERLAKU:** laporan selesai terbaru untuk cakupannya. **USANG:** sudah digantikan, aman dihapus (riwayat tetap ada di git).

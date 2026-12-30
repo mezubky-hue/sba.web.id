@@ -2,6 +2,11 @@
 
 Terbaru di atas. Setiap checkpoint: apa yang dikerjakan, hasil verifikasi, langkah berikutnya.
 
+## 2026-12-30 — Checkpoint 12: QA fase 6
+
+- T30 membuktikan QA menolak perubahan isi yang sah (Q-27, Q-28).
+- Tes perilaku kini memakai `tests/fixtures/content`.
+
 ## 2026-12-29 — Checkpoint 11: QA fase 5
 
 - T27–T29: perjalanan pengguna, kondisi gagal, formulir sulit.

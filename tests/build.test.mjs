@@ -5,6 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "../scripts/build.mjs";
+import { fixtureRoot } from "../qa/fixture.mjs";
+import { loadContent } from "../src/content.mjs";
 import { classify, listReports, renderCheckpoint, renderIndex } from "../qa/lib.mjs";
 import { parseDocument } from "../src/content.mjs";
 import { esc, period } from "../src/templates.mjs";
@@ -42,8 +44,9 @@ test("CSP dipatuhi: tidak ada script atau style inline", () => {
 
 test("URL situs lama tetap ada di sitemap", () => {
   const sitemap = readFileSync(join(out, "sitemap.xml"), "utf8");
+  const { url } = loadContent(fileURLToPath(new URL("..", import.meta.url))).site;
   for (const path of ["/", "/about/", "/skills/", "/experience/", "/certifications/", "/contact/"]) {
-    assert.ok(sitemap.includes(`<loc>https://sba.web.id${path}</loc>`), path);
+    assert.ok(sitemap.includes(`<loc>${new URL(path, url).href}</loc>`), path);
   }
 });
 
@@ -69,7 +72,10 @@ test("parser frontmatter, escape, dan periode", () => {
 });
 
 test("label fakta tampil utuh", () => {
-  assert.ok(readFileSync(join(out, "index.html"), "utf8").includes("<dt>IPK dari 4,00</dt>"));
+  const root = fixtureRoot(fileURLToPath(new URL("..", import.meta.url)));
+  build(join(root, "dist"), root);
+  assert.ok(readFileSync(join(root, "dist/index.html"), "utf8").includes("<dt>IPK dari 4,00</dt>"));
+  rmSync(root, { recursive: true, force: true });
 });
 
 test("docs/INDEX.md mencakup semua file kode dan dokumen", () => {
@@ -77,7 +83,7 @@ test("docs/INDEX.md mencakup semua file kode dan dokumen", () => {
   const index = readFileSync(new URL("docs/INDEX.md", repo), "utf8");
   for (const dir of ["src", "scripts", "tests", "docs", "deploy", "qa", "qa/checks", "qa/baseline"]) {
     for (const f of readdirSync(new URL(`${dir}/`, repo))) {
-      if (["docs/INDEX.md", "qa/results", "qa/checks", "qa/baseline"].includes(`${dir}/${f}`)) continue;
+      if (["docs/INDEX.md", "qa/results", "qa/checks", "qa/baseline", "tests/fixtures"].includes(`${dir}/${f}`)) continue;
       assert.ok(index.includes(`\`${dir}/${f}\``), `${dir}/${f} belum ada di indeks`);
     }
   }

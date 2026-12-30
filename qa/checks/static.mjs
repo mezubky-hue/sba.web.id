@@ -4,12 +4,13 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, sta
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import { build } from "../../scripts/build.mjs";
+import { copyFixture } from "../fixture.mjs";
 
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (["node_modules", ".git", "dist"].includes(e.name) ? [] : walk(join(dir, e.name))) : [join(dir, e.name)]));
 const pages = (ctx) => walk(ctx.dist).filter((f) => f.endsWith(".html")).map((f) => ({ name: relative(ctx.dist, f), html: readFileSync(f, "utf8") }));
-const all = (ctx, t, name, test) => {
+const all = (ctx, t, name, test, level = "check") => {
   const bad = pages(ctx).map((p) => [p.name, test(p)]).filter(([, problem]) => problem);
-  t.check(name, bad.length === 0, bad.map(([n, p]) => `${n}: ${p}`).join("; "));
+  t[level](name, bad.length === 0, bad.map(([n, p]) => `${n}: ${p}`).join("; "));
 };
 
 function unit(ctx, t) {
@@ -26,16 +27,13 @@ function budget(ctx, t) {
   const code = files.filter((f) => /\.(css|js)$/.test(f)).reduce((n, f) => n + size(f), 0);
   t.check("CSS + JS di bawah 30 KB", code < 30_000, `${(code / 1024).toFixed(1)} KB`);
   const html = Math.max(...files.filter((f) => f.endsWith(".html")).map(size));
-  t.check("HTML terbesar di bawah 50 KB", html < 50_000, `${(html / 1024).toFixed(1)} KB`);
+  t.warn("HTML terbesar di bawah 50 KB", html < 50_000, `${(html / 1024).toFixed(1)} KB`);
 }
 
 // Ubah salinan konten dan pastikan hasil build mengikuti.
 function content(ctx, t) {
   const tmp = mkdtempSync(join(tmpdir(), "qa-content-"));
-  const fresh = () => {
-    rmSync(tmp, { recursive: true, force: true });
-    for (const d of ["content", "src", "public"]) cpSync(join(ctx.root, d), join(tmp, d), { recursive: true });
-  };
+  const fresh = () => copyFixture(ctx.root, tmp);
   const edit = (file, from, to) => {
     const path = join(tmp, file);
     const before = readFileSync(path, "utf8");
@@ -105,11 +103,11 @@ function seo(ctx, t) {
   all(ctx, t, "judul 10–65 karakter", (p) => {
     const n = get(p.html, /<title>([^<]*)/).replace(/&amp;/g, "&").length;
     return (n < 10 || n > 65) && `${n} karakter`;
-  });
+  }, "warn");
   all(ctx, t, "deskripsi 50–160 karakter", (p) => {
     const n = get(p.html, /name="description" content="([^"]*)/).length;
     return indexed(p) && (n < 50 || n > 160) && `${n} karakter`;
-  });
+  }, "warn");
   all(ctx, t, "canonical dan Open Graph", (p) => indexed(p) && !["rel=\"canonical\"", "og:title", "og:description", "og:image", "og:url"].every((k) => p.html.includes(k)) && "tidak lengkap");
   all(ctx, t, "404 noindex", (p) => !indexed(p) && !p.html.includes('content="noindex"') && "tidak ada");
   all(ctx, t, "JSON-LD valid", (p) => {

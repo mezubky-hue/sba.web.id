@@ -5,6 +5,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { build } from "../../scripts/build.mjs";
+import { fixtureRoot } from "../fixture.mjs";
 
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (["node_modules", ".git", "dist"].includes(e.name) ? [] : walk(join(dir, e.name))) : [join(dir, e.name)]));
 const sha = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
@@ -62,14 +63,17 @@ function determinism(ctx, t) {
 }
 
 function css(ctx, t) {
+  const root = fixtureRoot(ctx.root);
+  build(join(root, "dist"), root);
   const styles = readFileSync(join(ctx.root, "src/styles.css"), "utf8").replace(/\/\*[\s\S]*?\*\/|url\([^)]*\)/g, "");
   const scripts = ["src/app.js", "src/theme.js"].map((f) => readFileSync(join(ctx.root, f), "utf8")).join("");
   const defined = new Set([...styles.matchAll(/\.([a-z][\w-]*)/g)].map((m) => m[1]));
-  const used = new Set(walk(ctx.dist).filter((f) => f.endsWith(".html")).flatMap((f) => [...readFileSync(f, "utf8").matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(" "))));
+  const used = new Set(walk(join(root, "dist")).filter((f) => f.endsWith(".html")).flatMap((f) => [...readFileSync(f, "utf8").matchAll(/class="([^"]+)"/g)].flatMap((m) => m[1].split(" "))));
   const unstyled = [...used].filter((c) => !defined.has(c) && !scripts.includes(`.${c}`));
   const dead = [...defined].filter((c) => !used.has(c) && !new RegExp(`["']${c}["']`).test(scripts));
   t.check("tiap kelas di HTML punya aturan atau dipakai skrip", unstyled.length === 0, unstyled.join(", "));
   t.check("tiap kelas di CSS terpakai", dead.length === 0, dead.join(", "));
+  rmSync(root, { recursive: true, force: true });
 }
 
 // Peringatan saja: pemilik boleh sengaja mengubah data.

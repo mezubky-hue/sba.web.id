@@ -3,13 +3,11 @@ import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync }
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { build } from "../../scripts/build.mjs";
+import { copyFixture } from "../fixture.mjs";
 
 function input(ctx, t) {
   const tmp = mkdtempSync(join(tmpdir(), "qa-input-"));
-  const fresh = () => {
-    rmSync(tmp, { recursive: true, force: true });
-    for (const d of ["content", "src", "public"]) cpSync(join(ctx.root, d), join(tmp, d), { recursive: true });
-  };
+  const fresh = () => copyFixture(ctx.root, tmp);
   const set = (file, key, value) => {
     const path = join(tmp, file);
     const before = readFileSync(path, "utf8");

@@ -6,6 +6,7 @@ import { spawnSync } from "node:child_process";
 import { build } from "../../scripts/build.mjs";
 import staticTasks from "./static.mjs";
 import robustTasks from "./robust.mjs";
+import assuranceTasks from "./assurance.mjs";
 
 function edits(tmp) {
   const path = (f) => join(tmp, f);
@@ -50,7 +51,7 @@ async function legitimate(ctx, t) {
     try {
       const dist = join(tmp, "dist");
       build(dist, tmp);
-      for (const task of [...staticTasks.filter((x) => x.id !== "T01"), ...robustTasks]) {
+      for (const task of [...staticTasks.filter((x) => x.id !== "T01"), ...robustTasks, ...assuranceTasks.filter((x) => x.id === "T24")]) {
         const fake = { check: (n, ok) => ok || problems.push(`${task.id}: ${n}`), warn: () => {}, skip: () => {} };
         try {
           await task.run({ ...ctx, root: tmp, dist, stress: join(tmp, "stress") }, fake);

@@ -3,6 +3,7 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { build } from "../../scripts/build.mjs";
+import { fixtureRoot } from "../fixture.mjs";
 import { createSiteServer } from "../../scripts/serve.mjs";
 
 const PHONE = { width: 375, height: 700 };
@@ -91,7 +92,12 @@ async function fillForm(page, message) {
   for (const [id, value] of [["name", "Uji"], ["email", "uji@example.com"], ["subject", "Uji"], ["message", message]]) await page.fill(`#f-${id}`, value);
 }
 
-async function form(ctx, t) {
+async function form(real, t) {
+  const root = fixtureRoot(real.root);
+  build(join(root, "dist"), root);
+  const fixtureServer = createSiteServer(join(root, "dist"));
+  await new Promise((ok) => fixtureServer.listen(0, "127.0.0.1", ok));
+  const ctx = { ...real, root, url: `http://127.0.0.1:${fixtureServer.address().port}` };
   // Tanpa endpoint: tangkap tautan mailto yang dibuka.
   const mail = await open(ctx, { permissions: ["clipboard-read", "clipboard-write"] });
   const capture = async (message) => {
@@ -140,7 +146,10 @@ async function form(ctx, t) {
   await hang.context.close();
   server.closeAllConnections();
   server.close();
+  fixtureServer.closeAllConnections();
+  fixtureServer.close();
   rmSync(tmp, { recursive: true, force: true });
+  rmSync(root, { recursive: true, force: true });
 }
 
 export default [

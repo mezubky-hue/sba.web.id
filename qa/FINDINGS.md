@@ -28,3 +28,5 @@
 | Q-24 | Tombol kirim terkunci selamanya bila layanan formulir diam | T29 | Diperbaiki: batas 15 detik |
 | Q-25 | Pesan panjang menghasilkan tautan email di atas 2000 karakter | T29 | Diperbaiki: isi disalin ke papan klip |
 | Q-26 | Pengiriman ganda lewat skrip (tidak bisa lewat klik biasa) | T29 | Diperbaiki sebagai pengaman |
+| Q-27 | CI gagal saat pemilik mengganti pekerjaan, sertifikat, judul, angka fakta, atau domain | T30 | Diperbaiki: data uji dipisah dari isi asli |
+| Q-28 | Batas panjang judul, deskripsi, dan halaman CV bisa menggagalkan edit sah | tinjauan saat memperbaiki Q-27 | Diperbaiki: menjadi peringatan |
