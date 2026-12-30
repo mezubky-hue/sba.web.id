@@ -6,6 +6,7 @@ Terbaru di atas. Setiap checkpoint: apa yang dikerjakan, hasil verifikasi, langk
 
 - T27–T29: perjalanan pengguna, kondisi gagal, formulir sulit.
 - Ditemukan dan diperbaiki Q-23 s.d. Q-26.
+- Dua kegagalan sisa T29 berasal dari tautan `mailto` yang tidak ditempel ke halaman; diperbaiki. 29/29 lulus.
 
 ## 2026-12-29 — Checkpoint 10: QA fase 4
 

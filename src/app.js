@@ -70,7 +70,9 @@ if (form) {
   const openMail = (/** @type {string} */ url) => {
     const link = document.createElement("a");
     link.href = url;
+    document.body.append(link);
     link.click();
+    link.remove();
   };
   let busy = false;
   form.addEventListener("submit", async (/** @type {Event} */ event) => {
