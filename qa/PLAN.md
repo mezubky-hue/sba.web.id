@@ -22,12 +22,13 @@ Risiko = peluang × dampak (1–3). Skor tinggi dikerjakan lebih dulu.
 | K7 | Kode mati dan dokumen menyimpang | 2 | 1 | 2 | T08, T20, T24, T26 |
 | K8 | Pengunjung buntu saat skrip atau jaringan gagal | 2 | 3 | 6 | T28, T29 |
 | K9 | Alur antarhalaman terputus | 1 | 3 | 3 | T27 |
+| K10 | CI gagal saat pemilik mengubah isi secara sah | 3 | 2 | 6 | T30 |
 
 ## 3. Keterlacakan permintaan pemilik
 
 | ID | Permintaan | Diuji oleh |
 |---|---|---|
-| R1 | Semua data dari Markdown, mudah diubah | T03, T13 |
+| R1 | Semua data dari Markdown, mudah diubah | T03, T13, T30 |
 | R2 | Nyaman bagi pengguna | T09, T10, T11, T12, T14, T15, T27, T28, T29 |
 | R3 | Deploy Cloudflare Pages, aset ikut, tanpa R2 | T02, T17 |
 | R4 | Biaya nol, tanpa kartu kredit dan nomor HP | T16, T22 |
@@ -56,6 +57,12 @@ Manual (M01–M05): [MANUAL.md](MANUAL.md).
 | T27 | Perjalanan pengguna: menu dan semua tautan internal, di ponsel dan desktop, tombol kembali | semua sampai tujuan |
 | T28 | Kondisi gagal: skrip, gaya, atau font tidak termuat; penyimpanan browser ditolak | situs tetap bisa dipakai |
 | T29 | Formulir: pesan sangat panjang, layanan tidak menjawab, klik ganda | tidak buntu, tidak terkirim ganda |
+
+## Tugas fase 6
+
+| ID | Isi | Ambang lulus |
+|---|---|---|
+| T30 | Terapkan perubahan isi yang wajar lalu jalankan pemeriksaan seperti CI | semua tetap lulus |
 
 ## 5. Kriteria
 

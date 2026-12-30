@@ -31,6 +31,7 @@
 | `qa/checks/portability.mjs` | Fase 3: portabilitas, Cloudflare, server, uji QA |
 | `qa/checks/assurance.mjs` | Fase 4 sesuai rencana |
 | `qa/checks/journeys.mjs` | Fase 5: perjalanan pengguna dan kondisi gagal |
+| `qa/checks/editing.mjs` | Fase 6: edit sah tidak menggagalkan CI |
 | `qa/baseline/facts.json` | Fakta dari situs lama sebagai pembanding |
 | `qa/MANUAL.md` | Daftar uji manual untuk pemilik |
 | `vendor/manifest.json` | Versi dan sidik jari pustaka |
